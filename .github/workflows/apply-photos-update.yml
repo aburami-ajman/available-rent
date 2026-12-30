@@ -30,7 +30,7 @@ jobs:
           d=json.load(open('units.json'))
           units=d['units']
           assert d['updated']=='2026-12-30', d['updated']
-          assert len(units)==20, len(units)
+          assert len(units)==21, len(units)
           slugs={u['photos'] for u in units}
           for gone in ['alia-2bhk-101','alia-1bhk-102','alia-1bhk-104','nuaimiya2-1bhk-sannara-1228','mohammedj106','nuaimiya1-2bhk-1226','rashidiya3-1bhk-1229a']:
               assert gone not in slugs, gone
@@ -39,7 +39,7 @@ jobs:
               assert os.path.isdir(folder), folder
               count=len([f for f in os.listdir(folder) if f.endswith('.webp')])
               assert count>=u['n'], (folder,count,u['n'])
-          print('verified 20 units')
+          print('verified 21 units')
           PY
 
       - name: Commit and push
@@ -52,5 +52,5 @@ jobs:
             echo "No changes to commit"
             exit 0
           fi
-          git commit -m "Apply update 2026-12-30: 20 units, Misbah 604 added, Ameera 104 removed"
+          git commit -m "Apply update 2026-12-30: 21 units, Sheikha 102 added"
           git push
