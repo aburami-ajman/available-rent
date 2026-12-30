@@ -200,24 +200,6 @@
    "avail": "now"
   },
   {
-   "areaAr": "الراشدية 3",
-   "areaEn": "Al Rashidiya 3",
-   "balcony": true,
-   "bath": 2,
-   "family": true,
-   "illus": false,
-   "lmAr": "خلف اتحاد سنتر - قرب مستشفى أمينة",
-   "lmEn": "behind Ittihad Center - near Amina Hospital",
-   "n": 10,
-   "permit": "AJRE 2550",
-   "photos": "rashidiya3-1bhk-1229a",
-   "type": "1bhk",
-   "price": 4000,
-   "deposit": 500,
-   "date": null,
-   "avail": "now"
-  },
-  {
    "areaAr": "الروضة 2",
    "areaEn": "Al Rawda 2",
    "balcony": true,
@@ -323,6 +305,24 @@
    "price": 3900,
    "deposit": 500,
    "date": "2026-12-30",
+   "avail": "later"
+  },
+  {
+   "areaAr": "الصناعية",
+   "areaEn": "Al Sinaeya",
+   "balcony": true,
+   "bath": 2,
+   "family": false,
+   "illus": false,
+   "lmAr": "خلف أسواق الإمارات - قرب شارع الإمارات",
+   "lmEn": "behind Emirates Markets - near Emirates Road",
+   "n": 8,
+   "permit": "AJRE 2549",
+   "photos": "sinaeya-1bhk-1230",
+   "type": "1bhk",
+   "price": 3700,
+   "deposit": 500,
+   "date": "2027-03-01",
    "avail": "later"
   },
   {
