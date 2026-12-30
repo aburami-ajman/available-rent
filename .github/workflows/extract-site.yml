@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
     paths:
-      - "available-rent-site.zip"
+      - "available-rent-site-part2.zip"
 
 permissions:
   contents: write
@@ -17,8 +17,9 @@ jobs:
       - name: Extract and commit
         run: |
           set -euo pipefail
-          unzip -o available-rent-site.zip -d _site_extract
-          rm -f available-rent-site.zip
+          unzip -o available-rent-site-part1.zip -d _site_extract
+          unzip -o available-rent-site-part2.zip -d _site_extract
+          rm -f available-rent-site-part1.zip available-rent-site-part2.zip
           if [ ! -f _site_extract/index.html ] && [ ! -f _site_extract/Available.Rent.html ]; then
             inner=$(find _site_extract -mindepth 1 -maxdepth 1 -type d | head -1)
             if [ -n "$inner" ]; then cp -a "$inner"/. _site_extract/ && rm -rf "$inner"; fi
