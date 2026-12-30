@@ -2,6 +2,24 @@
  "updated": "2026-12-30",
  "units": [
   {
+   "areaAr": "الكورنيش",
+   "areaEn": "Corniche",
+   "balcony": true,
+   "bath": 2,
+   "family": true,
+   "illus": false,
+   "lmAr": "قرب دوار السفينة - خلف مطعم ثمار البحر",
+   "lmEn": "near Al Safeena Roundabout - behind Thimar Al Bahar Restaurant",
+   "n": 19,
+   "permit": "AJRE 2546",
+   "photos": "corniche-2bhk-1230",
+   "type": "2bhk",
+   "price": 5700,
+   "deposit": 700,
+   "date": null,
+   "avail": "now"
+  },
+  {
    "areaAr": "النعيمية 3",
    "areaEn": "Al Nuaimiya 3",
    "balcony": false,
