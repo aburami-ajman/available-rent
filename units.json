@@ -2,24 +2,6 @@
  "updated": "2026-12-30",
  "units": [
   {
-   "areaAr": "النعيمية 1",
-   "areaEn": "Al Nuaimiya 1",
-   "balcony": true,
-   "bath": 3,
-   "family": true,
-   "illus": true,
-   "lmAr": "خلف فندق الساج - مقابل أسواق العين ونيستو",
-   "lmEn": "behind Al Saj Hotel - opposite Al Ain Markets and Nesto",
-   "n": 11,
-   "permit": "AJRE 2661",
-   "photos": "nuaimiya1-2bhk-1226",
-   "type": "2bhk",
-   "price": 5800,
-   "deposit": 800,
-   "date": null,
-   "avail": "now"
-  },
-  {
    "areaAr": "النعيمية 3",
    "areaEn": "Al Nuaimiya 3",
    "balcony": false,
