@@ -30,7 +30,7 @@ jobs:
           d=json.load(open('units.json'))
           units=d['units']
           assert d['updated']=='2026-12-31', d['updated']
-          assert len(units)==18, len(units)
+          assert len(units)==19, len(units)
           slugs={u['photos'] for u in units}
           for gone in ['alia-2bhk-101','alia-1bhk-102','alia-1bhk-104','nuaimiya2-1bhk-sannara-1228','mohammedj106','nuaimiya1-2bhk-1226','rashidiya3-1bhk-1229a','nuaimiya2-2bhk-1229','mowaihat3-1bhk','nuaimiya1-1bhk-202']:
               assert gone not in slugs, gone
@@ -43,7 +43,8 @@ jobs:
           exp={'arabia302':(4700,700),'mir204':(4000,500),'rawda3-studio-1230':(3000,500)}
           for slug,(pr,dep) in exp.items():
               u=[x for x in units if x['photos']==slug][0]; assert u['price']==pr and u['deposit']==dep and u['avail']=='now', u
-          print('verified 18 units, prices Arabia302 4700 Mir204 4000 Ghawas302 3000')
+          e=[u for u in units if u['photos']=='mowaihat2-1bhk-1231'][0]; assert e['price']==4000 and e['deposit']==500 and e['date']=='2027-01-01' and e['avail']=='later' and e['areaAr']=='المويهات 2', e
+          print('verified 19 units, Elyasi208 4000/500 from 2027-01-01')
           PY
 
       - name: Commit and push
@@ -56,5 +57,5 @@ jobs:
             echo "No changes to commit"
             exit 0
           fi
-          git commit -m "Apply update 2026-12-31: 18 units, price updates Arabia 4700 Mir 4000 Ghawas 3000"
+          git commit -m "Apply update 2026-12-31: 19 units, add Mowaihat2 1BHK 4000 from 2027-01-01"
           git push
