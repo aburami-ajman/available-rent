@@ -46,9 +46,9 @@ jobs:
           e=[u for u in units if u['photos']=='mowaihat2-1bhk-1231'][0]; assert e['price']==4000 and e['deposit']==500 and e['date']=='2027-01-01' and e['avail']=='later' and e['areaAr']=='المويهات 2', e
           dor=[u for u in units if u['photos']=='nuaimiya1-1bhk-1230'][0]; assert dor['date'] is None and dor['avail']=='now' and dor['price']==4500, dor
           if len(units)==20:
-              g=[u for u in units if u['price']==7500][0]; assert g['type']=='2bhk' and g['deposit']==1000 and g['date'] is None and g['avail']=='now' and g['n']==0, g
+              g=[u for u in units if u['price']==7500][0]; assert g['type']=='3bhk' and g['bath']==2 and g['deposit']==1000 and g['date'] is None and g['avail']=='now' and g['n']==0, g
           else:
-              assert '7,499' in open('index.html').read()
+              h=open('index.html').read(); assert '7,499' in h and '6,999' in h and '3 غرف وصالتين' in h
           print('verified Dorra now + Fatima G2 duplex 7499 banner/unit')
           PY
 
@@ -62,5 +62,5 @@ jobs:
             echo "No changes to commit"
             exit 0
           fi
-          git commit -m "Apply update 2026-12-31: Dorra now + Fatima G2 duplex 7500 now"
+          git commit -m "Apply update 2026-12-31: Dorra now + Fatima G2 3BHK duplex 7500 now"
           git push
