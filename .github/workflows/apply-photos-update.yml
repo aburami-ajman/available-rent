@@ -49,9 +49,9 @@ jobs:
           assert 'sharePdf' not in h and '- PDF' not in h
           assert 'U.push(penthouse)' not in h
           assert 'openingBanner' not in h and 'بناية فاطمة' not in h and 'Fatima Building' not in h
-          assert 'Happy New Year 2027' in h and '2027-01-08T00:00:00+04:00' in h and 'newYearBanner' in h and 'ny-fireworks' in h and 'nyFireworks' in h and 'ny-logo' in h and 'mask-image:linear-gradient(to bottom' in h and 'transparent 100%' in h and 'ABU RAMI REAL ESTATE' in h
+          assert 'Happy New Year 2027' in h and '2027-01-08T00:00:00+04:00' in h and 'newYearBanner' in h and 'ny-fireworks' in h and 'nyFireworks' in h and 'ny-logo' in h and 'mask-image:linear-gradient(to bottom' in h and 'transparent 100%' in h and 'ABU RAMI REAL ESTATE' in h and 'body.ny-active' in h and 'img.logo{display:none}' in h
           assert [u['price'] for u in units if u['photos']=='alia-1bhk-403']==[4400]
-          print('verified Fatima only 403, Meer Omar 204 and Abdul Muttalib 201 rented, 13 units, 10 now + 3 later, no Fatima banner, Happy New Year 2027 animated fireworks banner transparent bottom fade one week, Fatima 403 4400')
+          print('verified Fatima only 403, Meer Omar 204 and Abdul Muttalib 201 rented, 13 units, 10 now + 3 later, no Fatima banner, Happy New Year 2027 animated fireworks banner transparent bottom fade one week, bottom logo hidden only during banner week and returns after, Fatima 403 4400')
           PY
 
       - name: Commit and push
@@ -64,5 +64,5 @@ jobs:
             echo "No changes to commit"
             exit 0
           fi
-          git commit -m "Apply update 2026-12-31: Fatima only 403, Meer Omar 204 and Abdul Muttalib 201 rented, Happy New Year 2027 animated fireworks banner transparent bottom fade, Fatima 403 price 4400"
+          git commit -m "Apply update 2026-12-31: Fatima only 403, Meer Omar 204 and Abdul Muttalib 201 rented, Happy New Year 2027 animated fireworks banner transparent bottom fade, bottom logo hidden only during banner week, Fatima 403 price 4400"
           git push
