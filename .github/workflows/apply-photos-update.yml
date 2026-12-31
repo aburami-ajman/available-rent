@@ -29,13 +29,13 @@ jobs:
           import json, os
           d=json.load(open('units.json')); units=d['units']
           assert d['updated']=='2026-12-31', d['updated']
-          assert len(units)==13, len(units)
+          assert len(units)==15, len(units)
           slugs={u['photos'] for u in units}
           for gone in ['alia-1bhk-106','alia-1bhk-305','alia-1bhk-405','alia-1bhk-406','alia-penthouse-1231','mir204','rawda2-1bhk-1226']:
               assert gone not in slugs, gone
-          assert 'alia-1bhk-403' in slugs
-          assert sum(u['avail']=='now' for u in units)==10
-          assert sum(u['avail']!='now' for u in units)==3
+          assert 'alia-1bhk-403' in slugs and 'corniche-1bhk-m08-1231' in slugs and 'rashidiya3-1bhk-ameera303-1231' in slugs
+          assert sum(u['avail']=='now' for u in units)==11
+          assert sum(u['avail']!='now' for u in units)==4
           assert not any(u['type']=='3bhk' for u in units)
           for u in units:
               folder=os.path.join('photos',u['photos'])
@@ -51,7 +51,10 @@ jobs:
           assert 'openingBanner' not in h and 'بناية فاطمة' not in h and 'Fatima Building' not in h
           assert 'Happy New Year 2027' in h and '2027-01-08T00:00:00+04:00' in h and 'newYearBanner' in h and 'ny-fireworks' in h and 'nyFireworks' in h and 'ny-logo' in h and 'mask-image:linear-gradient(to bottom' in h and 'transparent 100%' in h and 'ABU RAMI REAL ESTATE' in h and 'body.ny-active' in h and 'img.logo{display:none}' in h
           assert [u['price'] for u in units if u['photos']=='alia-1bhk-403']==[4400]
-          print('verified Fatima only 403, Meer Omar 204 and Abdul Muttalib 201 rented, 13 units, 10 now + 3 later, no Fatima banner, Happy New Year 2027 animated fireworks banner transparent bottom fade one week, bottom logo hidden only during banner week and returns after, Fatima 403 4400')
+          assert [(u['price'],u['deposit'],u['avail'],u['n']) for u in units if u['photos']=='corniche-1bhk-m08-1231']==[(4200,700,'now',11)]
+          assert [(u['price'],u['deposit'],u['avail'],u['date'],u['n']) for u in units if u['photos']=='rashidiya3-1bhk-ameera303-1231']==[(4000,500,'later','2027-01-04',13)]
+          assert 'margin:22px auto -34px' in h and 'padding:178px 18px 64px' in h
+          print('verified Fatima only 403, Meer Omar 204 and Abdul Muttalib 201 rented, 15 units, 11 now + 4 later, Muharrami M08 4200/700 now, Ameera 303 4000/500 from 04/01/2027, banner lowered, no Fatima banner, Happy New Year 2027 animated fireworks banner transparent bottom fade one week, bottom logo hidden only during banner week and returns after, Fatima 403 4400')
           PY
 
       - name: Commit and push
@@ -64,5 +67,5 @@ jobs:
             echo "No changes to commit"
             exit 0
           fi
-          git commit -m "Apply update 2026-12-31: Fatima only 403, Meer Omar 204 and Abdul Muttalib 201 rented, Happy New Year 2027 animated fireworks banner transparent bottom fade, bottom logo hidden only during banner week, Fatima 403 price 4400"
+          git commit -m "Apply update 2026-12-31: Fatima only 403, Meer Omar 204 and Abdul Muttalib 201 rented, Happy New Year 2027 animated fireworks banner transparent bottom fade, bottom logo hidden only during banner week, Fatima 403 price 4400, Muharrami M08 now, Ameera 303 from 04/01/2027, banner lowered"
           git push
