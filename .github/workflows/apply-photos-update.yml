@@ -54,7 +54,7 @@ jobs:
           assert [(u['price'],u['deposit'],u['avail'],u['n']) for u in units if u['photos']=='corniche-1bhk-m08-1231']==[(4200,700,'now',11)]
           assert [(u['price'],u['deposit'],u['avail'],u['date'],u['n']) for u in units if u['photos']=='rashidiya3-1bhk-ameera303-1231']==[(4000,500,'later','2027-01-04',13)]
           assert 'margin:22px auto -34px' in h and 'padding:178px 18px 64px' in h
-          assert 'shareLevel' in h and 'allSettled' in h and ('ONE share() call per tap' in h or 'One share() per tap' in h)
+          assert 'shareLevel' in h and 'allSettled' in h and 'share-spinner' in h and '@keyframes share-spin' in h and 'card-in' in h and 'scroll-behavior:smooth' in h and ('ONE share() call per tap' in h or 'One share() per tap' in h)
           print('verified Fatima only 403, Meer Omar 204 and Abdul Muttalib 201 rented, 15 units, 11 now + 4 later, Muharrami M08 4200/700 now, Ameera 303 4000/500 from 04/01/2027, banner lowered, no Fatima banner, Happy New Year 2027 animated fireworks banner transparent bottom fade one week, bottom logo hidden only during banner week and returns after, Fatima 403 4400')
           PY
 
@@ -68,5 +68,5 @@ jobs:
             echo "No changes to commit"
             exit 0
           fi
-          git commit -m "Apply update 2026-12-31: Fatima only 403, Meer Omar 204 and Abdul Muttalib 201 rented, Happy New Year 2027 animated fireworks banner transparent bottom fade, bottom logo hidden only during banner week, Fatima 403 price 4400, Muharrami M08 now, Ameera 303 from 04/01/2027, banner lowered, share fix"
+          git commit -m "Apply update 2026-12-31: Fatima only 403, Meer Omar 204 and Abdul Muttalib 201 rented, Happy New Year 2027 animated fireworks banner transparent bottom fade, bottom logo hidden only during banner week, Fatima 403 price 4400, Muharrami M08 now, Ameera 303 from 04/01/2027, banner lowered, share loading spinner and smooth motion"
           git push
