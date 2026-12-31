@@ -30,7 +30,7 @@ jobs:
           d=json.load(open('units.json'))
           units=d['units']
           assert d['updated']=='2026-12-31', d['updated']
-          assert len(units) in (19,20), len(units)
+          assert len(units)==20, len(units)
           slugs={u['photos'] for u in units}
           for gone in ['alia-2bhk-101','alia-1bhk-102','alia-1bhk-104','nuaimiya2-1bhk-sannara-1228','mohammedj106','nuaimiya1-2bhk-1226','rashidiya3-1bhk-1229a','nuaimiya2-2bhk-1229','mowaihat3-1bhk','nuaimiya1-1bhk-202']:
               assert gone not in slugs, gone
@@ -45,10 +45,9 @@ jobs:
               u=[x for x in units if x['photos']==slug][0]; assert u['price']==pr and u['deposit']==dep and u['avail']=='now', u
           e=[u for u in units if u['photos']=='mowaihat2-1bhk-1231'][0]; assert e['price']==4000 and e['deposit']==500 and e['date']=='2027-01-01' and e['avail']=='later' and e['areaAr']=='المويهات 2', e
           dor=[u for u in units if u['photos']=='nuaimiya1-1bhk-1230'][0]; assert dor['date'] is None and dor['avail']=='now' and dor['price']==4500, dor
-          if len(units)==20:
-              g=[u for u in units if u['price']==7500][0]; assert g['type']=='3bhk' and g['bath']==2 and g['deposit']==1000 and g['date'] is None and g['avail']=='now' and g['n']==0, g
-          else:
-              h=open('index.html').read(); assert '7,499' in h and '6,999' not in h and '3 غرف وصالتين' in h
+          g=[u for u in units if u['price']==7500][0]; assert g['type']=='3bhk' and g['bath']==2 and g['deposit']==1000 and g['date'] is None and g['avail']=='now' and g['n']==22 and g['photos']=='alia-penthouse-1231', g
+          assert len([f for f in os.listdir('photos/alia-penthouse-1231') if f.endswith('.webp')])==22
+          h=open('index.html').read(); assert '6,999' not in h
           h=open('index.html').read()
           assert h.count('d15:')>=9 and 'fifteen(u)' in h and '{p}' in h, '15-day terms missing'
           assert 'Math.floor((u.price/2+200)/100)*100' in h and '2,200' not in h and '2 200' not in h, '15-day floor/no-example'
@@ -67,5 +66,5 @@ jobs:
             echo "No changes to commit"
             exit 0
           fi
-          git commit -m "Apply update 2026-12-31: Fatima G2 only penthouse 7500 now + 15-day price only no formula"
+          git commit -m "Apply update 2026-12-31: Fatima G2 penthouse photos 22 + 15-day price only"
           git push
