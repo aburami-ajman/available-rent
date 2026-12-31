@@ -39,8 +39,8 @@ jobs:
               assert os.path.isdir(folder), folder
               count=len([f for f in os.listdir(folder) if f.endswith('.webp')])
               assert count>=u['n'], (folder,count,u['n'])
-          s=[u for u in units if u['photos']=='nuaimiya2-2bhk-1230a'][0]; assert s['avail']=='now' and s['date'] is None, s
-          print('verified 19 units, Salti 405 now')
+          s=[u for u in units if u['photos']=='nuaimiya2-2bhk-1230a'][0]; assert s['avail']=='now' and s['date'] is None and s['price']==4600 and s['deposit']==700, s
+          print('verified 19 units, Salti 405 now 4600')
           PY
 
       - name: Commit and push
@@ -53,5 +53,5 @@ jobs:
             echo "No changes to commit"
             exit 0
           fi
-          git commit -m "Apply update 2026-12-31: 19 units, Salti 405 now"
+          git commit -m "Apply update 2026-12-31: 19 units, Salti 405 now 4600"
           git push
