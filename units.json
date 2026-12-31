@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31",
+ "updated": "2027-01-01",
  "units": [
   {
    "areaAr": "الكورنيش",
@@ -33,24 +33,6 @@
    "photos": "nuaimiya3-2bhk-1229",
    "type": "2bhk",
    "price": 5500,
-   "deposit": 700,
-   "date": null,
-   "avail": "now"
-  },
-  {
-   "areaAr": "النعيمية 2",
-   "areaEn": "Al Nuaimiya 2",
-   "balcony": false,
-   "bath": 2,
-   "family": true,
-   "illus": false,
-   "lmAr": "مقابل سنتر الحوت - قرب شارع الكويت",
-   "lmEn": "opposite Al Hout Center - near Kuwait Street",
-   "n": 17,
-   "permit": "AJRE 2661",
-   "photos": "arabia302",
-   "type": "2bhk",
-   "price": 4700,
    "deposit": 700,
    "date": null,
    "avail": "now"
