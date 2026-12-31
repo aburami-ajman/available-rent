@@ -92,6 +92,24 @@
    "avail": "now"
   },
   {
+   "areaAr": "الكورنيش",
+   "areaEn": "Corniche",
+   "balcony": false,
+   "bath": 1,
+   "family": true,
+   "illus": false,
+   "lmAr": "قرب البحر",
+   "lmEn": "near the sea",
+   "n": 11,
+   "permit": "AJRE 2546",
+   "photos": "corniche-1bhk-m08-1231",
+   "type": "1bhk",
+   "price": 4200,
+   "deposit": 700,
+   "date": null,
+   "avail": "now"
+  },
+  {
    "areaAr": "النعيمية 2",
    "areaEn": "Al Nuaimiya 2",
    "balcony": true,
@@ -233,6 +251,24 @@
    "price": 4000,
    "deposit": 500,
    "date": "2027-01-01",
+   "avail": "later"
+  },
+  {
+   "areaAr": "الراشدية 3",
+   "areaEn": "Al Rashidiya 3",
+   "balcony": true,
+   "bath": 2,
+   "family": true,
+   "illus": false,
+   "lmAr": "خلف اتحاد سنتر - قرب مستشفى أمينة",
+   "lmEn": "behind Etihad Center - near Amina Hospital",
+   "n": 13,
+   "permit": "AJRE 2550",
+   "photos": "rashidiya3-1bhk-ameera303-1231",
+   "type": "1bhk",
+   "price": 4000,
+   "deposit": 500,
+   "date": "2027-01-04",
    "avail": "later"
   }
  ]
