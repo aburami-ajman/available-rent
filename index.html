@@ -50,6 +50,28 @@ main{width:min(1180px,100% - 24px);margin:auto;padding:18px 0 40px}
 @media (prefers-reduced-motion:reduce){.nybanner canvas.ny-fireworks{display:none}}
 /* Bottom logo hidden only while New Year banner is active; returns automatically when banner ends */
 body.ny-active img.logo{display:none}
+
+/* Smooth motion + share loading spinner */
+html{scroll-behavior:smooth}
+body{-webkit-tap-highlight-color:transparent}
+button{transition:transform .16s ease,opacity .16s ease,background-color .16s ease,box-shadow .16s ease}
+button:active:not(:disabled){transform:scale(.98)}
+.share-spinner{display:inline-block;width:20px;height:20px;flex:0 0 20px;border:3px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:share-spin .75s linear infinite;vertical-align:-4px}
+.share-loading{display:inline-flex!important;align-items:center;justify-content:center;gap:9px;cursor:wait!important}
+@keyframes share-spin{to{transform:rotate(360deg)}}
+@keyframes card-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes page-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes image-in{from{opacity:.25}to{opacity:1}}
+@keyframes viewer-in{from{opacity:0}to{opacity:1}}
+.card{animation:card-in .45s cubic-bezier(.22,.61,.36,1) both}
+.gal{scroll-behavior:smooth;-webkit-overflow-scrolling:touch}
+.gal img{animation:image-in .45s ease both}
+#viewer{animation:viewer-in .28s ease both}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card,.gal img,#viewer{animation:none}button{transition:none}}
+
+main{animation:page-in .35s ease both}
+header{backdrop-filter:blur(10px)}
+#shareQueue.open{animation:card-in .35s cubic-bezier(.22,.61,.36,1) both}
 </style></head><body>
 <header><div><h1>Available Rent</h1><p id="sub"></p></div>
 <select class="lang" id="lang" aria-label="Language">
@@ -127,7 +149,7 @@ function render(){$('nybanner').innerHTML='';const nyb=newYearBanner();document.
  $('shareOpts').innerHTML=[['nowtoday',t().shareNowToday],['later',t().shareLater],['all',t().shareAll]].map(([k,label])=>{const n=shareList(k).length;return `<button class="shareopt ${k}" data-sharekind="${k}" ${n?'':'disabled'}>${label}<small>(${n})</small></button>`}).join('');
  document.querySelectorAll('[data-sharekind]').forEach(b=>b.onclick=()=>shareUnits(shareList(b.dataset.sharekind),b,false));
  $('grid').innerHTML=a.length?a.map((u,idx)=>{const s=status(u);const gal=u.n?`<div class="gal">${Array.from({length:u.n},(_,i)=>`<img src="${photoURL(u,i+1)}" alt="" loading="${i?'lazy':'eager'}" decoding="async" ${i===0&&idx<3?'fetchpriority="high"':''} data-u="${idx}" data-i="${i}">`).join('')}</div>`:`<div class="nophoto">${t().first}</div>`;
-  return `<article class="card">${gal}<div class="body"><span class="badge ${s[1]}">${s[0]}</span><div class="title">${t().types[u.type]}${u.first?' - '+t().first:''}</div><div class="loc">${t().ajman} - ${area(u)}<br>${lm(u)}</div><div>${u.bath} ${t().bath}${u.balcony?' - '+t().balc:''}</div><div class="price">${fmt(u.price)} ${t().month}</div><div>${t().incl}</div><div class="muted">${t().dep}: ${u.deposit.toLocaleString('en-US')} - ${t().terms}<br>${fifteen(u)}<br>${t().permit}: ${u.permit}${u.illus?'<br>'+t().illus:''}</div><button class="share" data-share="${idx}">${t().shareOne}</button></div></article>`}).join(''):`<div class="empty">${t().none}</div>`;
+  return `<article class="card" style="animation-delay:${Math.min(idx*45,360)}ms">${gal}<div class="body"><span class="badge ${s[1]}">${s[0]}</span><div class="title">${t().types[u.type]}${u.first?' - '+t().first:''}</div><div class="loc">${t().ajman} - ${area(u)}<br>${lm(u)}</div><div>${u.bath} ${t().bath}${u.balcony?' - '+t().balc:''}</div><div class="price">${fmt(u.price)} ${t().month}</div><div>${t().incl}</div><div class="muted">${t().dep}: ${u.deposit.toLocaleString('en-US')} - ${t().terms}<br>${fifteen(u)}<br>${t().permit}: ${u.permit}${u.illus?'<br>'+t().illus:''}</div><button class="share" data-share="${idx}">${t().shareOne}</button></div></article>`}).join(''):`<div class="empty">${t().none}</div>`;
  document.querySelectorAll('[data-share]').forEach(b=>b.onclick=()=>shareUnits([a[+b.dataset.share]],b,true));
  document.querySelectorAll('.gal img').forEach(im=>im.onclick=()=>openViewer(a[+im.dataset.u],+im.dataset.i));schedulePrefetch()}
 async function jpegFile(u,i){const r=await fetch(photoURL(u,i));if(!r.ok)throw 0;const b=await r.blob();const bmp=await createImageBitmap(b);const sc=Math.min(1,1280/Math.max(bmp.width,bmp.height));const c=document.createElement('canvas');c.width=Math.round(bmp.width*sc);c.height=Math.round(bmp.height*sc);c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
@@ -148,6 +170,8 @@ let toastTimer=null;
 function toast(msg){const el=$('toast');el.textContent=msg;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),3200)}
 let queue=null;
 const shareLevel=new Map();
+function setShareLoading(btn,label){if(!btn)return;btn.disabled=true;btn.classList.add('share-loading');btn.setAttribute('aria-busy','true');btn.innerHTML='<span class="share-spinner" aria-hidden="true"></span><span>'+label+'</span>'}
+function clearShareLoading(btn,label){if(!btn)return;btn.disabled=false;btn.classList.remove('share-loading');btn.removeAttribute('aria-busy');if(label!==undefined)btn.innerHTML=label}
 function shareOneUnit(u,isLast){const text=desc(u)+(isLast?'':'\n\n————————————');
  const files=readyFiles(u);
  if(files===null)return prepUnit(u).then(()=>{throw{name:'NotReadyError'}});
@@ -168,15 +192,15 @@ function shareOneUnit(u,isLast){const text=desc(u)+(isLast?'':'\n\n————�
 function showQueue(){if(!queue)return;const u=queue.units[queue.idx];
  $('qTitle').textContent=t().sendUnit+' '+(queue.idx+1)+' '+t().of+' '+queue.units.length;
  $('qInfo').textContent=t().types[u.type]+' - '+t().ajman+' - '+area(u)+' - '+fmt(u.price)+' '+t().month+'\n'+t().tapNext;
- $('qSend').textContent=readyFiles(u)?t().sendUnit+' '+(queue.idx+1)+' '+t().of+' '+queue.units.length:t().prep;
+ if(readyFiles(u))clearShareLoading($('qSend'),t().sendUnit+' '+(queue.idx+1)+' '+t().of+' '+queue.units.length);else setShareLoading($('qSend'),t().prep);
  $('qSkip').textContent=t().skip;$('qCancel').textContent=t().cancel;
- $('qSend').disabled=$('qSkip').disabled=false;$('shareQueue').classList.add('open');
+ $('qSkip').disabled=false;$('shareQueue').classList.add('open');
  if(!readyFiles(u))prepUnit(u).then(()=>{if(queue&&queue.units[queue.idx]===u)showQueue()}).catch(()=>{})}
 function closeQueue(done){queue=null;$('shareQueue').classList.remove('open');if(done)toast(t().doneShare)}
 async function attemptShare(){if(!queue)return;const u=queue.units[queue.idx],isLast=queue.idx===queue.units.length-1;
- if(!readyFiles(u)){$('qSend').disabled=true;$('qSend').textContent=t().prep;
+ if(!readyFiles(u)){setShareLoading($('qSend'),t().prep);
   try{await prepUnit(u)}catch(e){} if(queue&&queue.units[queue.idx]===u)showQueue();return}
- $('qSend').disabled=$('qSkip').disabled=true;
+ setShareLoading($('qSend'),t().prep);$('qSkip').disabled=true;
  try{await shareOneUnit(u,isLast)}catch(e){if(queue)showQueue();if(e?.name!=='AbortError')toast(t().shareFail);return}
  if(!queue)return;queue.idx++;
  if(queue.idx>=queue.units.length){closeQueue(true);return}
@@ -186,15 +210,14 @@ async function attemptShare(){if(!queue)return;const u=queue.units[queue.idx],is
 
 async function shareUnits(units,btn,allPhotos){const old=btn.innerHTML;
  if(units.length===1){const u=units[0];
-  if(!readyFiles(u)){btn.disabled=true;btn.textContent=t().prep;
+  if(!readyFiles(u)){setShareLoading(btn,t().prep);
    try{await prepUnit(u)}catch(e){}
-   btn.disabled=false;btn.textContent=t().ready;return}
-  btn.disabled=true;
-  try{await shareOneUnit(u,true);btn.innerHTML=old}
-  catch(e){btn.textContent=e?.name==='AbortError'?t().ready:t().shareFail;if(e?.name!=='AbortError')toast(t().shareFail)}
-  finally{btn.disabled=false}return}
+   clearShareLoading(btn,t().ready);return}
+  setShareLoading(btn,t().prep);
+  try{await shareOneUnit(u,true);clearShareLoading(btn,old)}
+  catch(e){clearShareLoading(btn,e?.name==='AbortError'?t().ready:t().shareFail);if(e?.name!=='AbortError')toast(t().shareFail)}return}
  queue={units,idx:0};showQueue();
- if(readyFiles(units[0]))attemptShare()}
+ if(readyFiles(units[0]))attemptShare();else{setShareLoading(btn,t().prep);prepUnit(units[0]).catch(()=>{}).finally(()=>clearShareLoading(btn,old))}}
 $('qSend').onclick=()=>attemptShare();
 $('qSkip').onclick=()=>{if(!queue)return;queue.idx++;if(queue.idx>=queue.units.length)closeQueue(true);else showQueue()};
 $('qCancel').onclick=()=>closeQueue(false);
