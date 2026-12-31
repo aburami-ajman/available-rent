@@ -48,8 +48,8 @@ jobs:
           if len(units)==20:
               g=[u for u in units if u['price']==7500][0]; assert g['type']=='3bhk' and g['bath']==2 and g['deposit']==1000 and g['date'] is None and g['avail']=='now' and g['n']==0, g
           else:
-              h=open('index.html').read(); assert '7,499' in h and '6,999' in h and '3 غرف وصالتين' in h
-          print('verified Dorra now + Fatima G2 duplex 7499 banner/unit')
+              h=open('index.html').read(); assert '7,499' in h and '6,999' not in h and '3 غرف وصالتين' in h
+          print('verified Dorra now + Fatima G2 only 7499, no 6999')
           PY
 
       - name: Commit and push
@@ -62,5 +62,5 @@ jobs:
             echo "No changes to commit"
             exit 0
           fi
-          git commit -m "Apply update 2026-12-31: Dorra now + Fatima G2 3BHK duplex 7500 now"
+          git commit -m "Apply update 2026-12-31: Fatima G2 only penthouse 7500 now, remove 7000"
           git push
