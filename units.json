@@ -286,8 +286,8 @@
    "type": "1bhk",
    "price": 4500,
    "deposit": 700,
-   "date": "2026-12-30",
-   "avail": "later"
+   "date": null,
+   "avail": "now"
   },
   {
    "areaAr": "الصناعية",
@@ -342,6 +342,25 @@
    "deposit": 500,
    "date": "2027-01-01",
    "avail": "later"
+  },
+  {
+   "areaAr": "العالية",
+   "areaEn": "Al Alia",
+   "balcony": true,
+   "bath": 2,
+   "family": true,
+   "illus": false,
+   "lmAr": "خلف تايجر داون تاون - على شارع الشيخ محمد بن زايد",
+   "lmEn": "behind Tiger Downtown - on Sheikh Mohammed bin Zayed Road",
+   "n": 0,
+   "permit": "AJRE 2553",
+   "photos": "",
+   "type": "3bhk",
+   "price": 7500,
+   "deposit": 1000,
+   "date": null,
+   "avail": "now",
+   "first": true
   }
  ]
 }
