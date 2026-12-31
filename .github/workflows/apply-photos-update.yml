@@ -40,7 +40,10 @@ jobs:
               count=len([f for f in os.listdir(folder) if f.endswith('.webp')])
               assert count>=u['n'], (folder,count,u['n'])
           s=[u for u in units if u['photos']=='nuaimiya2-2bhk-1230a'][0]; assert s['avail']=='now' and s['date'] is None and s['price']==4600 and s['deposit']==700, s
-          print('verified 18 units, Salti 405 now 4600, Sireen 202 removed')
+          exp={'arabia302':(4700,700),'mir204':(4000,500),'rawda3-studio-1230':(3000,500)}
+          for slug,(pr,dep) in exp.items():
+              u=[x for x in units if x['photos']==slug][0]; assert u['price']==pr and u['deposit']==dep and u['avail']=='now', u
+          print('verified 18 units, prices Arabia302 4700 Mir204 4000 Ghawas302 3000')
           PY
 
       - name: Commit and push
@@ -53,5 +56,5 @@ jobs:
             echo "No changes to commit"
             exit 0
           fi
-          git commit -m "Apply update 2026-12-31: 18 units, Salti 405 now 4600, Sireen 202 removed"
+          git commit -m "Apply update 2026-12-31: 18 units, price updates Arabia 4700 Mir 4000 Ghawas 3000"
           git push
