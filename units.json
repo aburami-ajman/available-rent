@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30",
+ "updated": "2026-12-31",
  "units": [
   {
    "areaAr": "الكورنيش",
@@ -51,6 +51,24 @@
    "photos": "arabia302",
    "type": "2bhk",
    "price": 4800,
+   "deposit": 700,
+   "date": null,
+   "avail": "now"
+  },
+  {
+   "areaAr": "النعيمية 2",
+   "areaEn": "Al Nuaimiya 2",
+   "balcony": true,
+   "bath": 1,
+   "family": true,
+   "illus": false,
+   "lmAr": "قرب دوار السنارة",
+   "lmEn": "near Al Sannara Roundabout",
+   "n": 17,
+   "permit": "AJRE 2661",
+   "photos": "nuaimiya2-2bhk-1230a",
+   "type": "2bhk",
+   "price": 4500,
    "deposit": 700,
    "date": null,
    "avail": "now"
@@ -305,24 +323,6 @@
    "price": 3700,
    "deposit": 500,
    "date": "2027-03-01",
-   "avail": "later"
-  },
-  {
-   "areaAr": "النعيمية 2",
-   "areaEn": "Al Nuaimiya 2",
-   "balcony": true,
-   "bath": 1,
-   "family": true,
-   "illus": false,
-   "lmAr": "قرب دوار السنارة",
-   "lmEn": "near Al Sannara Roundabout",
-   "n": 17,
-   "permit": "AJRE 2661",
-   "photos": "nuaimiya2-2bhk-1230a",
-   "type": "2bhk",
-   "price": 4500,
-   "deposit": 700,
-   "date": "2026-12-31",
    "avail": "later"
   },
   {
