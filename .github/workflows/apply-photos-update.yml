@@ -23,19 +23,21 @@ jobs:
         run: |
           set -euo pipefail
           test -f photos-update.zip
-          rm -rf photos/mowaihat2-1bhk-1231 photos/zubair306 photos/zubair203 photos/rashidiya3-1bhk-prestige303
+          rm -rf photos/arabia302
           unzip -o photos-update.zip
           rm -f photos-update.zip
           python3 - <<'PY'
           import json, os, hashlib
           d=json.load(open('units.json')); units=d['units']
-          assert d['updated']=='2026-12-31', d['updated']
-          assert len(units)==15, len(units)
+          assert d['updated']=='2027-01-01', d['updated']
+          assert len(units)==14, len(units)
           slugs={u['photos'] for u in units}
+          assert 'arabia302' not in slugs
+          assert not os.path.isdir('photos/arabia302')
           for gone in ['alia-1bhk-106','alia-1bhk-305','alia-1bhk-405','alia-1bhk-406','alia-penthouse-1231','mir204','rawda2-1bhk-1226']:
               assert gone not in slugs, gone
           assert 'alia-1bhk-403' in slugs and 'corniche-1bhk-m08-1231' in slugs and 'rashidiya3-1bhk-ameera303-1231' in slugs
-          assert sum(u['avail']=='now' for u in units)==11
+          assert sum(u['avail']=='now' for u in units)==10
           assert sum(u['avail']!='now' for u in units)==4
           assert not any(u['type']=='3bhk' for u in units)
           for u in units:
@@ -74,7 +76,7 @@ jobs:
           assert 'margin:22px auto -34px' in h and 'padding:178px 18px 64px' in h
           assert 'shareLevel' in h and 'allSettled' in h and 'share-progress-line' in h and '@keyframes share-progress-shimmer' in h and 'share-spinner' not in h and 'share-spin' not in h and 'card-in' in h and 'scroll-behavior:smooth' in h and ('ONE share() call per tap' in h or 'One share() per tap' in h)
           assert 'photos + description together, never alone' in h and 'attempts.push({files:' not in h and 'attempts.push({text})' not in h and 'attempts.push({title:' not in h
-          print('verified preload-all smooth + viewer + progress line + photos-with-description, Fatima only 403, Meer Omar 204 and Abdul Muttalib 201 rented, 15 units, 11 now + 4 later, Muharrami M08 4200/700 now, Ameera 303 4000/500 from 04/01/2027, banner lowered, no Fatima banner, Happy New Year 2027 animated fireworks banner transparent bottom fade one week, bottom logo hidden only during banner week and returns after, Fatima 403 4400')
+          print('verified Arabia302 booked removed, 14 units 10 now + 4 later, preload-all smooth, progress line, living covers, Elyasi new photos')
           PY
 
       - name: Commit and push
@@ -87,5 +89,5 @@ jobs:
             echo "No changes to commit"
             exit 0
           fi
-          git commit -m "Apply update 2026-12-31: Fatima only 403, Meer Omar 204 and Abdul Muttalib 201 rented, Happy New Year 2027 animated fireworks banner transparent bottom fade, bottom logo hidden only during banner week, Fatima 403 price 4400, Muharrami M08 now, Ameera 303 from 04/01/2027, banner lowered, share loading spinner and smooth motion, preload all photos smooth, viewer fix, share progress line, photos+description together"
+          git commit -m "Apply update 2027-01-01: Arabia 302 booked, removed from availability, 14 units"
           git push
