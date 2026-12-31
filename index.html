@@ -130,15 +130,15 @@ function render(){$('nybanner').innerHTML='';const nyb=newYearBanner();document.
   return `<article class="card">${gal}<div class="body"><span class="badge ${s[1]}">${s[0]}</span><div class="title">${t().types[u.type]}${u.first?' - '+t().first:''}</div><div class="loc">${t().ajman} - ${area(u)}<br>${lm(u)}</div><div>${u.bath} ${t().bath}${u.balcony?' - '+t().balc:''}</div><div class="price">${fmt(u.price)} ${t().month}</div><div>${t().incl}</div><div class="muted">${t().dep}: ${u.deposit.toLocaleString('en-US')} - ${t().terms}<br>${fifteen(u)}<br>${t().permit}: ${u.permit}${u.illus?'<br>'+t().illus:''}</div><button class="share" data-share="${idx}">${t().shareOne}</button></div></article>`}).join(''):`<div class="empty">${t().none}</div>`;
  document.querySelectorAll('[data-share]').forEach(b=>b.onclick=()=>shareUnits([a[+b.dataset.share]],b,true));
  document.querySelectorAll('.gal img').forEach(im=>im.onclick=()=>openViewer(a[+im.dataset.u],+im.dataset.i));schedulePrefetch()}
-async function jpegFile(u,i){const r=await fetch(photoURL(u,i));if(!r.ok)throw 0;const b=await r.blob();const bmp=await createImageBitmap(b);const sc=Math.min(1,1600/Math.max(bmp.width,bmp.height));const c=document.createElement('canvas');c.width=Math.round(bmp.width*sc);c.height=Math.round(bmp.height*sc);c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
- const out=await new Promise(res=>c.toBlob(res,'image/jpeg',.85));return new File([out],u.photos+'-'+i+'.jpg',{type:'image/jpeg'})}
+async function jpegFile(u,i){const r=await fetch(photoURL(u,i));if(!r.ok)throw 0;const b=await r.blob();const bmp=await createImageBitmap(b);const sc=Math.min(1,1280/Math.max(bmp.width,bmp.height));const c=document.createElement('canvas');c.width=Math.round(bmp.width*sc);c.height=Math.round(bmp.height*sc);c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
+ const out=await new Promise(res=>c.toBlob(res,'image/jpeg',.78));return new File([out],u.photos+'-'+i+'.jpg',{type:'image/jpeg'})}
 /* Photos are prepared BEFORE the tap: navigator.share must run inside the tap
    gesture, and fetching/converting after the tap lets that gesture expire,
    which made share() fail and showed the copied-description alert instead. */
 const fileCache=new Map();
 function prepUnit(u){if(!u.n)return Promise.resolve([]);let e=fileCache.get(u.photos);if(e)return e.promise;
- e={files:null,promise:null};e.promise=(async()=>{const f=[];for(let i=1;i<=u.n;i+=4)f.push(...await Promise.all(Array.from({length:Math.min(4,u.n-i+1)},(_,k)=>jpegFile(u,i+k))));e.files=f;return f})();
- e.promise.catch(()=>fileCache.delete(u.photos));fileCache.set(u.photos,e);return e.promise}
+ e={files:null,promise:null};e.promise=(async()=>{const f=[];for(let i=1;i<=u.n;i+=4){const settled=await Promise.allSettled(Array.from({length:Math.min(4,u.n-i+1)},(_,k)=>jpegFile(u,i+k)));for(const s of settled)if(s.status==='fulfilled')f.push(s.value)}if(!f.length)throw 0;e.files=f;return f})();
+ e.promise.catch(()=>fileCache.delete(u.photos));fileCache.set(u.photos,e);while(fileCache.size>4){const k=fileCache.keys().next().value;if(k===u.photos)break;fileCache.delete(k)}return e.promise}
 function readyFiles(u){if(!u.n)return[];const e=fileCache.get(u.photos);return e&&e.files?e.files:null}
 let prefetchToken=0;
 function schedulePrefetch(){const tok=++prefetchToken,units=shareList('all');
@@ -147,14 +147,24 @@ function schedulePrefetch(){const tok=++prefetchToken,units=shareList('all');
 let toastTimer=null;
 function toast(msg){const el=$('toast');el.textContent=msg;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),3200)}
 let queue=null;
+const shareLevel=new Map();
 function shareOneUnit(u,isLast){const text=desc(u)+(isLast?'':'\n\n————————————');
  const files=readyFiles(u);
  if(files===null)return prepUnit(u).then(()=>{throw{name:'NotReadyError'}});
- if(files.length&&navigator.canShare?.({files,text}))return navigator.share({files,text});
- if(files.length){for(const n of [10,5,1]){const f=files.slice(0,n);if(navigator.canShare?.({files:f,text}))return navigator.share({files:f,text})}}
- if(files.length&&navigator.canShare?.({files})){navigator.clipboard?.writeText(text).catch(()=>{});toast(t().copied);return navigator.share({files})}
- if(navigator.share)return navigator.share({text});
- return navigator.clipboard.writeText(text).then(()=>toast(t().copied))}
+ if(!navigator.share)return navigator.clipboard.writeText(text).then(()=>toast(t().copied));
+ /* One share() per tap; on rejection remember the next smaller attempt
+    for the next tap instead of retrying without a fresh tap gesture. */
+ const counts=[...new Set([files.length,10,5,1])].filter(c=>c>=1&&c<=files.length);
+ const attempts=[];
+ for(const c of counts)attempts.push({text,files:files.slice(0,c)});
+ for(const c of counts)attempts.push({files:files.slice(0,c)});
+ attempts.push({text});
+ let i=Math.min(shareLevel.get(u.photos)||0,attempts.length-1);
+ while(i<attempts.length-1&&navigator.canShare&&!navigator.canShare(attempts[i]))i++;
+ shareLevel.set(u.photos,i);
+ let p;try{p=navigator.share(attempts[i])}catch(e){p=Promise.reject(e)}
+ if(!attempts[i].text){navigator.clipboard?.writeText(text).catch(()=>{});toast(t().copied)}
+ return p.catch(e=>{if(e?.name!=='AbortError')shareLevel.set(u.photos,Math.min(i+1,attempts.length-1));throw e})}
 function showQueue(){if(!queue)return;const u=queue.units[queue.idx];
  $('qTitle').textContent=t().sendUnit+' '+(queue.idx+1)+' '+t().of+' '+queue.units.length;
  $('qInfo').textContent=t().types[u.type]+' - '+t().ajman+' - '+area(u)+' - '+fmt(u.price)+' '+t().month+'\n'+t().tapNext;
