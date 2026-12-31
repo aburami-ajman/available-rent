@@ -28,8 +28,8 @@ main{width:min(1180px,100% - 24px);margin:auto;padding:18px 0 40px}
 .shareopt small{display:block;font-size:15px;opacity:.92}.shareopt.nowtoday{background:#178a43}.shareopt.later{background:#d97706}.shareopt.all{background:#16365c}
 .shareopt:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
 @media(max-width:640px){.shareopts{top:64px;gap:7px}.shareopt{padding:12px 6px;border-radius:14px}}.empty{text-align:center;padding:50px 15px;color:#637587;font-size:18px}
-#viewer{position:fixed;inset:0;z-index:50;background:#000;display:none;align-items:center;justify-content:center}#viewer.open{display:flex}
-#viewer img{max-width:100%;max-height:100dvh;object-fit:contain}.vbtn{position:absolute;top:calc(12px + env(safe-area-inset-top));border:0;border-radius:999px;padding:11px 18px;background:rgba(255,255,255,.94);font-weight:900}
+#viewer{position:fixed;inset:0;z-index:50;background:#eef3ee;display:none;align-items:center;justify-content:center}#viewer.open{display:flex}
+#viewer img{max-width:100%;max-height:100dvh;object-fit:contain;opacity:1;transition:opacity .3s ease}#viewer img.loading{opacity:.45}#vcnt{direction:ltr;min-width:74px;text-align:center}.vbtn{position:absolute;top:calc(12px + env(safe-area-inset-top));border:0;border-radius:999px;padding:11px 18px;background:rgba(255,255,255,.94);font-weight:900}
 #vclose{inset-inline-start:12px}#vcnt{inset-inline-end:12px}.vnav{top:50%;transform:translateY(-50%);font-size:30px;width:52px;height:52px;padding:0}#vprev{left:10px}#vnext{right:10px}
 #shareQueue{position:fixed;inset-inline:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:60;background:#16365c;color:#fff;border-radius:20px;padding:16px;box-shadow:0 16px 44px rgba(0,0,0,.35);display:none}
 #shareQueue.open{display:block}#shareQueue h4{font-size:19px;margin-bottom:4px}#shareQueue p{color:#cfe3d6;line-height:1.7}
@@ -56,16 +56,19 @@ html{scroll-behavior:smooth}
 body{-webkit-tap-highlight-color:transparent}
 button{transition:transform .16s ease,opacity .16s ease,background-color .16s ease,box-shadow .16s ease}
 button:active:not(:disabled){transform:scale(.98)}
-.share-spinner{display:inline-block;width:20px;height:20px;flex:0 0 20px;border:3px solid rgba(255,255,255,.35);border-top-color:#fff;border-radius:50%;animation:share-spin .75s linear infinite;vertical-align:-4px}
-.share-loading{display:inline-flex!important;align-items:center;justify-content:center;gap:9px;cursor:wait!important}
-@keyframes share-spin{to{transform:rotate(360deg)}}
+.share-loading{position:relative;overflow:hidden;cursor:wait!important}
+.share-progress-line{position:absolute;left:0;bottom:0;height:5px;width:8%;border-radius:0 999px 999px 0;background:linear-gradient(90deg,#fff,#f6d365,#fff);background-size:200% 100%;animation:share-progress-shimmer 1s linear infinite;transition:width .25s ease}
+@keyframes share-progress-shimmer{to{background-position:-200% 0}}
+#vprogress{position:absolute;top:0;left:0;height:5px;width:45%;z-index:5;background:linear-gradient(90deg,#16a34a,#f6d365,#16a34a);background-size:200% 100%;animation:vprogress-slide 1.1s ease-in-out infinite;transition:opacity .25s ease}
+#vprogress.done{opacity:0}
+@keyframes vprogress-slide{0%{transform:translateX(-110%)}100%{transform:translateX(240%)}}
 @keyframes card-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
 @keyframes page-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 @keyframes image-in{from{opacity:.25}to{opacity:1}}
 @keyframes viewer-in{from{opacity:0}to{opacity:1}}
-.card{content-visibility:auto;contain-intrinsic-size:auto 560px;animation:card-in .35s cubic-bezier(.22,.61,.36,1) both}
+.card{animation:card-in .35s cubic-bezier(.22,.61,.36,1) both}
 .gal{scroll-behavior:smooth;-webkit-overflow-scrolling:touch}
-.gal img{animation:image-in .45s ease both}
+.gal img{animation:image-in .45s ease both;transition:opacity .3s ease;background:#e9efe9}.gal img:not(.loaded){opacity:.55}
 #viewer{animation:viewer-in .28s ease both}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card,.gal img,#viewer{animation:none}button{transition:none}}
 
@@ -80,7 +83,7 @@ header{background:rgba(255,255,255,.98)}
 <main><section id="nybanner"></section><nav class="types" id="types"></nav>
 <div class="bar"><h3 id="cur"></h3><span id="count"></span><span id="upd"></span></div><section class="shareopts" id="shareOpts"></section><section class="grid" id="grid"></section></main>
 <div id="shareQueue"><h4 id="qTitle"></h4><p id="qInfo"></p><div class="row"><button id="qSend"></button><button id="qSkip"></button><button id="qCancel"></button></div></div>
-<div id="toast"></div><div id="viewer"><img id="vimg" alt=""><button class="vbtn" id="vclose">✕</button><span class="vbtn" id="vcnt"></span><button class="vbtn vnav" id="vprev">‹</button><button class="vbtn vnav" id="vnext">›</button></div>
+<div id="toast"></div><div id="viewer"><div id="vprogress" class="done"></div><img id="vimg" alt="" loading="eager" decoding="async" fetchpriority="high"><button class="vbtn" id="vclose">✕</button><span class="vbtn" id="vcnt"></span><button class="vbtn vnav" id="vprev">‹</button><button class="vbtn vnav" id="vnext">›</button></div>
 <script>
 const BASE='';
 const T={
@@ -148,10 +151,10 @@ function render(){$('nybanner').innerHTML='';const nyb=newYearBanner();document.
  const a=list();$('cur').textContent=t().types[type];$('count').textContent='('+a.length+')';$('upd').textContent=UPD?t().upd+': '+UPD:'';
  $('shareOpts').innerHTML=[['nowtoday',t().shareNowToday],['later',t().shareLater],['all',t().shareAll]].map(([k,label])=>{const n=shareList(k).length;return `<button class="shareopt ${k}" data-sharekind="${k}" ${n?'':'disabled'}>${label}<small>(${n})</small></button>`}).join('');
  document.querySelectorAll('[data-sharekind]').forEach(b=>b.onclick=()=>shareUnits(shareList(b.dataset.sharekind),b,false));
- $('grid').innerHTML=a.length?a.map((u,idx)=>{const s=status(u);const gal=u.n?`<div class="gal">${Array.from({length:u.n},(_,i)=>`<img src="${photoURL(u,i+1)}" alt="" loading="${i===0&&idx<2?'eager':'lazy'}" decoding="async" fetchpriority="${i===0&&idx<2?'high':'low'}" data-u="${idx}" data-i="${i}">`).join('')}</div>`:`<div class="nophoto">${t().nophoto}</div>`;
+ $('grid').innerHTML=a.length?a.map((u,idx)=>{const s=status(u);const gal=u.n?`<div class="gal">${Array.from({length:u.n},(_,i)=>`<img src="${photoURL(u,i+1)}" alt="" loading="eager" decoding="async" fetchpriority="${i===0&&idx<2?'high':'low'}" data-u="${idx}" data-i="${i}">`).join('')}</div>`:`<div class="nophoto">${t().nophoto}</div>`;
   return `<article class="card" style="animation-delay:${Math.min(idx*30,180)}ms">${gal}<div class="body"><span class="badge ${s[1]}">${s[0]}</span><div class="title">${t().types[u.type]}${u.first?' - '+t().first:''}</div><div class="loc">${t().ajman} - ${area(u)}<br>${lm(u)}</div><div>${u.bath} ${t().bath}${u.balcony?' - '+t().balc:''}</div><div class="price">${fmt(u.price)} ${t().month}</div><div>${t().incl}</div><div class="muted">${t().dep}: ${u.deposit.toLocaleString('en-US')} - ${t().terms}<br>${fifteen(u)}<br>${t().permit}: ${u.permit}${u.illus?'<br>'+t().illus:''}</div>${u.n?`<button class="share" data-share="${idx}">${t().shareOne}</button>`:''}</div></article>`}).join(''):`<div class="empty">${t().none}</div>`;
- document.querySelectorAll('[data-share]').forEach(b=>{b.addEventListener('pointerdown',()=>prepUnit(a[+b.dataset.share]),{passive:true});b.onclick=()=>shareUnits([a[+b.dataset.share]],b,true)});
- document.querySelectorAll('.gal img').forEach(im=>im.onclick=()=>openViewer(a[+im.dataset.u],+im.dataset.i))}
+ document.querySelectorAll('[data-share]').forEach(b=>{b.addEventListener('pointerdown',()=>prioritizeUnit(a[+b.dataset.share]),{passive:true});b.onclick=()=>shareUnits([a[+b.dataset.share]],b,true)});
+ document.querySelectorAll('.gal img').forEach(im=>{markLoaded(im);im.addEventListener('pointerdown',()=>prioritizeUnit(a[+im.dataset.u]),{passive:true});im.addEventListener('pointerenter',()=>prioritizeUnit(a[+im.dataset.u]),{passive:true});im.onclick=()=>openViewer(a[+im.dataset.u],+im.dataset.i)});preloadAllPhotos(a)}
 async function jpegFile(u,i){const r=await fetch(photoURL(u,i));if(!r.ok)throw 0;const b=await r.blob();const bmp=await createImageBitmap(b);const sc=Math.min(1,1280/Math.max(bmp.width,bmp.height));const c=document.createElement('canvas');c.width=Math.round(bmp.width*sc);c.height=Math.round(bmp.height*sc);c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
  const out=await new Promise(res=>c.toBlob(res,'image/jpeg',.78));return new File([out],u.photos+'-'+i+'.jpg',{type:'image/jpeg'})}
 /* Photos are prepared BEFORE the tap: navigator.share must run inside the tap
@@ -159,44 +162,87 @@ async function jpegFile(u,i){const r=await fetch(photoURL(u,i));if(!r.ok)throw 0
    which made share() fail and showed the copied-description alert instead. */
 const fileCache=new Map();
 function prepUnit(u){if(!u.n)return Promise.resolve([]);let e=fileCache.get(u.photos);if(e)return e.promise;
- e={files:null,promise:null};e.promise=(async()=>{const f=[];for(let i=1;i<=u.n;i+=4){const settled=await Promise.allSettled(Array.from({length:Math.min(4,u.n-i+1)},(_,k)=>jpegFile(u,i+k)));for(const s of settled)if(s.status==='fulfilled')f.push(s.value)}if(!f.length)throw 0;e.files=f;return f})();
- e.promise.catch(()=>fileCache.delete(u.photos));fileCache.set(u.photos,e);while(fileCache.size>4){const k=fileCache.keys().next().value;if(k===u.photos)break;fileCache.delete(k)}return e.promise}
+ e={files:null,promise:null,progress:0};e.promise=(async()=>{const f=[];for(let i=1;i<=u.n;i+=4){const settled=await Promise.allSettled(Array.from({length:Math.min(4,u.n-i+1)},(_,k)=>jpegFile(u,i+k)));for(const s of settled)if(s.status==='fulfilled')f.push(s.value);e.progress=Math.min(1,(i+3)/u.n)}if(!f.length)throw 0;e.files=f;return f})();
+ e.promise.catch(()=>fileCache.delete(u.photos));fileCache.set(u.photos,e);while(fileCache.size>20){const k=fileCache.keys().next().value;if(k===u.photos)break;fileCache.delete(k)}return e.promise}
 function readyFiles(u){if(!u.n)return[];const e=fileCache.get(u.photos);return e&&e.files?e.files:null}
+
+/* Preload ALL photos + prepare ALL share files in a smooth background
+   queue: covers first, then filtered/current units, then the rest.
+   Max 4 image loads at once, started on idle after first paint. */
+const photoPreload={queue:[],queued:new Set(),loaded:new Set(),active:0,scheduled:false};
+function markLoaded(im){if(!im)return;const done=()=>im.classList.add('loaded');
+ if(im.complete&&im.naturalWidth)done();else{im.addEventListener('load',done,{once:true});im.addEventListener('error',done,{once:true})}}
+function queuePhoto(src,front){if(!src||photoPreload.loaded.has(src))return;
+ const at=photoPreload.queue.indexOf(src);
+ if(at>=0){if(!front)return;photoPreload.queue.splice(at,1)}
+ photoPreload.queued.add(src);
+ if(front)photoPreload.queue.unshift(src);else photoPreload.queue.push(src)}
+function schedulePhotoPump(){if(photoPreload.scheduled)return;photoPreload.scheduled=true;
+ const run=()=>{photoPreload.scheduled=false;pumpPhotoPreload()};
+ if('requestIdleCallback' in window)requestIdleCallback(run,{timeout:800});
+ else setTimeout(run,50)}
+function pumpPhotoPreload(){while(photoPreload.active<4&&photoPreload.queue.length){
+  const src=photoPreload.queue.shift();photoPreload.active++;
+  const im=new Image();im.decoding='async';try{im.fetchPriority='low'}catch(e){}
+  let finished=false;const done=()=>{if(finished)return;finished=true;
+   photoPreload.active--;photoPreload.queued.delete(src);photoPreload.loaded.add(src);
+   schedulePhotoPump()};
+  im.onload=()=>{if(im.decode)im.decode().then(done,done);else done()};
+  im.onerror=done;im.src=src}}
+function preloadUnitPhotos(u,front){if(!u||!u.n)return;
+ const srcs=Array.from({length:u.n},(_,i)=>photoURL(u,i+1));
+ if(front)srcs.reverse().forEach(src=>queuePhoto(src,true));
+ else srcs.forEach(src=>queuePhoto(src,false));
+ schedulePhotoPump()}
+let sharePrepQueue=[],sharePrepRunning=false;
+function scheduleSharePrepAll(priority){const seen=new Set(sharePrepQueue.map(u=>u.photos));
+ [...(priority||[]),...U].forEach(u=>{if(u.n&&!seen.has(u.photos)&&!readyFiles(u)){sharePrepQueue.push(u);seen.add(u.photos)}});
+ if(sharePrepRunning)return;sharePrepRunning=true;
+ const step=()=>{const u=sharePrepQueue.shift();
+  if(!u){sharePrepRunning=false;return}
+  prepUnit(u).catch(()=>{}).finally(()=>{
+   if('requestIdleCallback' in window)requestIdleCallback(step,{timeout:1200});
+   else setTimeout(step,120)})};
+ if('requestIdleCallback' in window)requestIdleCallback(step,{timeout:1200});
+ else setTimeout(step,120)}
+function preloadAllPhotos(priority){U.forEach(u=>{if(u.n)queuePhoto(photoURL(u,1),false)});
+ (priority||[]).forEach(u=>preloadUnitPhotos(u,false));
+ U.forEach(u=>preloadUnitPhotos(u,false));
+ schedulePhotoPump();scheduleSharePrepAll(priority)}
+function prioritizeUnit(u){preloadUnitPhotos(u,true);prepUnit(u)}
 let toastTimer=null;
 function toast(msg){const el=$('toast');el.textContent=msg;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),3200)}
 let queue=null;
 const shareLevel=new Map();
-function setShareLoading(btn,label){if(!btn)return;btn.disabled=true;btn.classList.add('share-loading');btn.setAttribute('aria-busy','true');btn.innerHTML='<span class="share-spinner" aria-hidden="true"></span><span>'+label+'</span>'}
-function clearShareLoading(btn,label){if(!btn)return;btn.disabled=false;btn.classList.remove('share-loading');btn.removeAttribute('aria-busy');if(label!==undefined)btn.innerHTML=label}
+function setShareLoading(btn,label,u){if(!btn)return;btn.disabled=true;btn.classList.add('share-loading');btn.setAttribute('aria-busy','true');btn.innerHTML='<span>'+label+'</span><span class="share-progress-line" aria-hidden="true"></span>';const line=btn.querySelector('.share-progress-line');const upd=()=>{const e=u?fileCache.get(u.photos):null;const pct=e&&e.files?100:Math.max(8,Math.round(((e&&e.progress)||0)*100));if(line)line.style.width=pct+'%'};upd();clearInterval(btn._progressTimer);btn._progressTimer=setInterval(upd,120)}
+function clearShareLoading(btn,label){if(!btn)return;clearInterval(btn._progressTimer);btn.disabled=false;btn.classList.remove('share-loading');btn.removeAttribute('aria-busy');if(label!==undefined)btn.innerHTML=label}
 function shareOneUnit(u,isLast){if(!u.n)return Promise.reject({name:'NoPhotosError'});const text=desc(u)+(isLast?'':'\n\n————————————');
  const files=readyFiles(u);
  if(files===null)return prepUnit(u).then(()=>{throw{name:'NotReadyError'}});
- if(!navigator.share)return navigator.clipboard.writeText(text).then(()=>toast(t().copied));
+ if(!navigator.share)return Promise.reject({name:'NoShareError'});
  /* One share() per tap; on rejection remember the next smaller attempt
     for the next tap instead of retrying without a fresh tap gesture. */
  const counts=[...new Set([files.length,10,5,1])].filter(c=>c>=1&&c<=files.length);
- const attempts=[];
+ const attempts=[];/* photos + description together, never alone */
  for(const c of counts)attempts.push({text,files:files.slice(0,c)});
- for(const c of counts)attempts.push({files:files.slice(0,c)});
- attempts.push({text});
  let i=Math.min(shareLevel.get(u.photos)||0,attempts.length-1);
  while(i<attempts.length-1&&navigator.canShare&&!navigator.canShare(attempts[i]))i++;
  shareLevel.set(u.photos,i);
  let p;try{p=navigator.share(attempts[i])}catch(e){p=Promise.reject(e)}
- if(!attempts[i].text){navigator.clipboard?.writeText(text).catch(()=>{});toast(t().copied)}
  return p.catch(e=>{if(e?.name!=='AbortError')shareLevel.set(u.photos,Math.min(i+1,attempts.length-1));throw e})}
 function showQueue(){if(!queue)return;const u=queue.units[queue.idx];
  $('qTitle').textContent=t().sendUnit+' '+(queue.idx+1)+' '+t().of+' '+queue.units.length;
  $('qInfo').textContent=t().types[u.type]+' - '+t().ajman+' - '+area(u)+' - '+fmt(u.price)+' '+t().month+'\n'+t().tapNext;
- if(readyFiles(u))clearShareLoading($('qSend'),t().sendUnit+' '+(queue.idx+1)+' '+t().of+' '+queue.units.length);else setShareLoading($('qSend'),t().prep);
+ if(readyFiles(u))clearShareLoading($('qSend'),t().sendUnit+' '+(queue.idx+1)+' '+t().of+' '+queue.units.length);else setShareLoading($('qSend'),t().prep,u);
  $('qSkip').textContent=t().skip;$('qCancel').textContent=t().cancel;
  $('qSkip').disabled=false;$('shareQueue').classList.add('open');
  if(!readyFiles(u))prepUnit(u).then(()=>{if(queue&&queue.units[queue.idx]===u)showQueue()}).catch(()=>{})}
 function closeQueue(done){queue=null;$('shareQueue').classList.remove('open');if(done)toast(t().doneShare)}
 async function attemptShare(){if(!queue)return;const u=queue.units[queue.idx],isLast=queue.idx===queue.units.length-1;
- if(!readyFiles(u)){setShareLoading($('qSend'),t().prep);
-  try{await prepUnit(u)}catch(e){} if(queue&&queue.units[queue.idx]===u)showQueue();return}
- setShareLoading($('qSend'),t().prep);$('qSkip').disabled=true;
+ if(!readyFiles(u)){setShareLoading($('qSend'),t().prep,u);prioritizeUnit(u);
+  try{await prepUnit(u)}catch(e){} if(!queue||queue.units[queue.idx]!==u)return;
+  if(!readyFiles(u)){showQueue();return}}
+ setShareLoading($('qSend'),t().prep,u);$('qSkip').disabled=true;
  try{await shareOneUnit(u,isLast)}catch(e){if(queue)showQueue();if(e?.name!=='AbortError')toast(t().shareFail);return}
  if(!queue)return;queue.idx++;
  if(queue.idx>=queue.units.length){closeQueue(true);return}
@@ -206,21 +252,23 @@ async function attemptShare(){if(!queue)return;const u=queue.units[queue.idx],is
 
 async function shareUnits(units,btn,allPhotos){const old=btn.innerHTML;
  if(units.length===1){const u=units[0];
-  if(!readyFiles(u)){setShareLoading(btn,t().prep);
+  if(!readyFiles(u)){setShareLoading(btn,t().prep,u);prioritizeUnit(u);
    try{await prepUnit(u)}catch(e){}
-   clearShareLoading(btn,t().ready);return}
-  setShareLoading(btn,t().prep);
+   if(!readyFiles(u)){clearShareLoading(btn,t().shareFail);return}}
+  setShareLoading(btn,t().prep,u);
   try{await shareOneUnit(u,true);clearShareLoading(btn,old)}
   catch(e){clearShareLoading(btn,e?.name==='AbortError'?t().ready:t().shareFail);if(e?.name!=='AbortError')toast(t().shareFail)}return}
  queue={units,idx:0};showQueue();
- if(readyFiles(units[0]))attemptShare();else{setShareLoading(btn,t().prep);prepUnit(units[0]).catch(()=>{}).finally(()=>clearShareLoading(btn,old))}}
+ if(readyFiles(units[0]))attemptShare();else{setShareLoading(btn,t().prep,units[0]);prioritizeUnit(units[0]);prepUnit(units[0]).catch(()=>{}).finally(()=>{clearShareLoading(btn,old);if(queue&&queue.units===units)attemptShare()})}}
 $('qSend').onclick=()=>attemptShare();
 $('qSkip').onclick=()=>{if(!queue)return;queue.idx++;if(queue.idx>=queue.units.length)closeQueue(true);else showQueue()};
 $('qCancel').onclick=()=>closeQueue(false);
 $('lang').onchange=e=>{L=e.target.value;localStorage.setItem('available-rent-lang',L);render()};
-let vu=null,vi=0;function openViewer(u,i){vu=u;vi=i;showV();$('viewer').classList.add('open')}function showV(){$('vimg').src=photoURL(vu,vi+1);$('vcnt').textContent=(vi+1)+' / '+vu.n}
+let vu=null,vi=0;
+function openViewer(u,i){vu=u;vi=i;$('vcnt').textContent=(i+1)+' / '+u.n;$('vimg').src=photoURL(u,i+1);$('viewer').classList.add('open');prioritizeUnit(u);showV()}
+function showV(){$('vcnt').textContent=(vi+1)+' / '+vu.n;const img=$('vimg'),bar=$('vprogress'),src=photoURL(vu,vi+1);const ready=photoPreload.loaded.has(src)||(img.src&&img.src.endsWith(src)&&img.complete&&img.naturalWidth);img.classList.toggle('loading',!ready);bar.classList.toggle('done',!!ready);img.onload=()=>{img.classList.remove('loading');bar.classList.add('done')};img.onerror=()=>{img.classList.remove('loading');bar.classList.add('done')};if(!img.src||!img.src.endsWith(src))img.src=src;if(img.complete&&img.naturalWidth){img.classList.remove('loading');bar.classList.add('done')}preloadUnitPhotos(vu,true)}
 $('vclose').onclick=()=>$('viewer').classList.remove('open');$('vprev').onclick=()=>{vi=(vi-1+vu.n)%vu.n;showV()};$('vnext').onclick=()=>{vi=(vi+1)%vu.n;showV()};
 addEventListener('keydown',e=>{if(e.key==='Escape')$('viewer').classList.remove('open')});
 (async()=>{try{const r=await fetch(BASE+'units.json',{cache:'no-store'});const d=await r.json();U=d.units||[];UPD=d.updated||''}catch(e){U=[]}
- render()})();
+ render();requestAnimationFrame(()=>preloadAllPhotos(list()))})();
 </script></body></html>
