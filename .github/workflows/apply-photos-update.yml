@@ -51,7 +51,7 @@ jobs:
               h=open('index.html').read(); assert '7,499' in h and '6,999' not in h and '3 غرف وصالتين' in h
           h=open('index.html').read()
           assert h.count('d15:')>=9 and 'fifteen(u)' in h and '{p}' in h, '15-day terms missing'
-          assert '2,200' in h or '2 200' in h
+          assert 'Math.floor((u.price/2+200)/100)*100' in h and '2,200' not in h and '2 200' not in h, '15-day floor/no-example'
           assert 'sharePdf' not in h and '- PDF' not in h, 'rejected PDF share present'
           print('verified Dorra now + Fatima G2 only 7499, no 6999')
           PY
@@ -66,5 +66,5 @@ jobs:
             echo "No changes to commit"
             exit 0
           fi
-          git commit -m "Apply update 2026-12-31: Fatima G2 only penthouse 7500 now + 15-day rental terms"
+          git commit -m "Apply update 2026-12-31: Fatima G2 only penthouse 7500 now + 15-day floor rounding no example"
           git push
