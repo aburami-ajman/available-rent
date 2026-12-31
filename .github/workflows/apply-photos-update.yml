@@ -23,11 +23,11 @@ jobs:
         run: |
           set -euo pipefail
           test -f photos-update.zip
-          rm -rf photos/mowaihat2-1bhk-1231
+          rm -rf photos/mowaihat2-1bhk-1231 photos/zubair306 photos/zubair203 photos/rashidiya3-1bhk-prestige303
           unzip -o photos-update.zip
           rm -f photos-update.zip
           python3 - <<'PY'
-          import json, os
+          import json, os, hashlib
           d=json.load(open('units.json')); units=d['units']
           assert d['updated']=='2026-12-31', d['updated']
           assert len(units)==15, len(units)
@@ -56,6 +56,15 @@ jobs:
           assert [(u['price'],u['deposit'],u['avail'],u['date'],u['n']) for u in units if u['photos']=='rashidiya3-1bhk-ameera303-1231']==[(4000,500,'later','2027-01-04',13)]
           assert [(u['price'],u['deposit'],u['avail'],u['date'],u['n']) for u in units if u['photos']=='mowaihat2-1bhk-1231']==[(4000,500,'later','2027-01-01',10)]
           assert sorted(os.listdir('photos/mowaihat2-1bhk-1231'))==[f'{i:02d}.webp' for i in range(1,11)]
+          assert sorted(os.listdir('photos/zubair306'))==[f'{i:02d}.webp' for i in range(1,12)]
+          assert sorted(os.listdir('photos/zubair203'))==[f'{i:02d}.webp' for i in range(1,14)]
+          assert sorted(os.listdir('photos/rashidiya3-1bhk-prestige303'))==[f'{i:02d}.webp' for i in range(1,14)]
+          cover_sha=lambda s: hashlib.sha256(open(f'photos/{s}/01.webp','rb').read()).hexdigest()
+          assert cover_sha('zubair306')=='25683d898ca3cedc836daa64aefaec30fbbf12d7e9efadea01a84ff2e648fd65'
+          assert cover_sha('zubair203')=='da1a831cf3f67145a2236748517ec5765e7130a959beadd225d3b25a348a0d50'
+          assert cover_sha('rashidiya3-1bhk-prestige303')=='eaabfd4c074eeee87d649dcbb5edf3e335beb1dd73c5afd01333ceb0f7f41a72'
+          assert '1280/Math.max' in h and ('0.78' in h or '.78' in h)
+          assert 'rootMargin' in h and 'sharePrepQueue=sharePrepQueue.filter' in h
           assert 'detail-back' not in h or 'bk.className' not in h
           assert 'backdrop-filter' not in h and 'content-visibility' not in h
           assert 'preloadAllPhotos' in h and 'photoPreload' in h and 'prioritizeUnit' in h and 'scheduleSharePrepAll' in h and 'requestIdleCallback' in h and 'photoPreload.active<4' in h
