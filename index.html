@@ -39,13 +39,14 @@ main{width:min(1180px,100% - 24px);margin:auto;padding:18px 0 40px}
 #toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(16px);z-index:70;background:#172b3a;color:#fff;border-radius:999px;padding:12px 22px;font-weight:800;opacity:0;pointer-events:none;transition:.25s;max-width:92vw;text-align:center}#toast.show{opacity:1;transform:translateX(-50%)}
 @media(max-width:640px){.types{grid-template-columns:repeat(2,1fr)}header h1{font-size:16px}header p{display:none}.lang{max-width:118px;padding:9px 6px}main{width:calc(100% - 18px);padding-top:10px}}
 
-/* Happy New Year 2027 banner: nicer animated fireworks at top + Abu Rami logo, one week only, auto-hides 08/01/2027 Dubai */
-.nybanner{position:relative;overflow:hidden;margin:22px auto 6px;width:min(860px,94vw);max-width:860px;text-align:center;color:#fff;background:radial-gradient(circle at 50% -10%,rgba(246,211,101,.35),transparent 55%),linear-gradient(160deg,#061a33,#12365e 52%,#14532d);border:1.5px solid rgba(246,211,101,.85);border-radius:28px;box-shadow:0 20px 46px rgba(10,35,70,.35),inset 0 0 60px rgba(246,211,101,.08);padding:148px 18px 26px;box-sizing:border-box}
-.nybanner canvas.ny-fireworks{position:absolute;top:0;left:0;width:100%;height:210px;display:block;pointer-events:none}
+/* Happy New Year 2027 banner: animated fireworks, Abu Rami logo, background fades transparent at bottom, auto-hides 08/01/2027 Dubai */
+.nybanner{position:relative;overflow:visible;margin:0 auto -18px;width:min(900px,100vw);max-width:900px;text-align:center;color:#fff;background:transparent;border:0;border-radius:0;box-shadow:none;padding:150px 18px 86px;box-sizing:border-box;isolation:isolate}
+.nybanner::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(circle at 50% -8%,rgba(246,211,101,.38),transparent 55%),linear-gradient(160deg,rgba(6,26,51,.97),rgba(18,54,94,.96) 52%,rgba(20,83,45,.94));-webkit-mask-image:linear-gradient(to bottom,#000 0,#000 68%,rgba(0,0,0,.55) 84%,transparent 100%);mask-image:linear-gradient(to bottom,#000 0,#000 68%,rgba(0,0,0,.55) 84%,transparent 100%)}
+.nybanner canvas.ny-fireworks{position:absolute;top:0;left:0;width:100%;height:230px;display:block;pointer-events:none;-webkit-mask-image:linear-gradient(to bottom,#000 0,#000 78%,transparent 100%);mask-image:linear-gradient(to bottom,#000 0,#000 78%,transparent 100%)}
 .nybanner .ny-logo{position:relative;width:108px;height:108px;object-fit:cover;border-radius:26px;background:#fff;border:3px solid #f6d365;box-shadow:0 0 0 5px rgba(246,211,101,.25),0 12px 30px rgba(0,0,0,.45)}
 .nybanner .ny-year{position:relative;margin-top:10px;font-size:clamp(56px,13vw,92px);font-weight:950;line-height:1.05;letter-spacing:3px;direction:ltr;background:linear-gradient(180deg,#fff3b0,#f6d365 45%,#c9930a);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 4px 0 rgba(109,76,0,.45)) drop-shadow(0 12px 26px rgba(0,0,0,.45))}
-.nybanner .ny-greet{position:relative;margin-top:8px;font-size:clamp(28px,7vw,44px);font-weight:950;line-height:1.35;text-shadow:0 3px 14px rgba(0,0,0,.5)}
-.nybanner .ny-en{position:relative;margin-top:4px;font-size:clamp(18px,4.5vw,26px);font-weight:900;color:#d9f2e2;direction:ltr}
+.nybanner .ny-greet{position:relative;margin-top:8px;font-size:clamp(28px,7vw,44px);font-weight:950;line-height:1.35;text-shadow:0 3px 14px rgba(0,0,0,.55)}
+.nybanner .ny-en{position:relative;margin-top:4px;font-size:clamp(18px,4.5vw,26px);font-weight:900;color:#eafff1;direction:ltr;text-shadow:0 2px 10px rgba(0,0,0,.55)}
 @media (prefers-reduced-motion:reduce){.nybanner canvas.ny-fireworks{display:none}}
 </style></head><body>
 <header><div><h1>Available Rent</h1><p id="sub"></p></div>
