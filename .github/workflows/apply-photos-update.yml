@@ -30,7 +30,7 @@ jobs:
           import json, os, hashlib
           d=json.load(open('units.json')); units=d['units']
           assert d['updated']=='2027-01-01', d['updated']
-          assert len(units)==13, len(units)
+          assert len(units)==15, len(units)
           slugs={u['photos'] for u in units}
           assert 'arabia302' not in slugs and 'alia-1bhk-403' not in slugs and 'corniche-1bhk-m08-1231' in slugs
           assert not any(s.startswith('alia-') for s in slugs), slugs
@@ -40,7 +40,7 @@ jobs:
               assert gone not in slugs, gone
           assert 'rashidiya3-1bhk-ameera303-1231' in slugs
           assert sum(u['avail']=='now' for u in units)==10
-          assert sum(u['avail']!='now' for u in units)==3
+          assert sum(u['avail']!='now' for u in units)==5
           assert not any(u['type']=='3bhk' for u in units)
           for u in units:
               folder=os.path.join('photos',u['photos'])
@@ -59,6 +59,10 @@ jobs:
           assert sorted(os.listdir('photos/corniche-1bhk-m08-1231'))==[f'{i:02d}.webp' for i in range(1,12)]
           assert [(u['price'],u['deposit'],u['avail'],u['date'],u['n']) for u in units if u['photos']=='rashidiya3-1bhk-ameera303-1231']==[(4000,500,'later','2027-01-04',13)]
           assert [(u['price'],u['deposit'],u['avail'],u['date'],u['n']) for u in units if u['photos']=='mowaihat2-1bhk-1231']==[(4000,500,'now',None,10)]
+          assert [(u['price'],u['deposit'],u['avail'],u['date'],u['n'],u['type'],u['areaEn']) for u in units if u['photos']=='mowaihat2-2bhk-elyasi101-0101']==[(5000,500,'later','2027-01-02',20,'2bhk','Al Mowaihat 2')]
+          assert [(u['price'],u['deposit'],u['avail'],u['date'],u['n'],u['type'],u['areaEn']) for u in units if u['photos']=='mowaihat2-1bhk-elyasi-m1-0101']==[(3700,500,'later','2027-01-02',10,'1bhk','Al Mowaihat 2')]
+          assert sorted(os.listdir('photos/mowaihat2-2bhk-elyasi101-0101'))==[f'{i:02d}.webp' for i in range(1,21)]
+          assert sorted(os.listdir('photos/mowaihat2-1bhk-elyasi-m1-0101'))==[f'{i:02d}.webp' for i in range(1,11)]
           assert sorted(os.listdir('photos/mowaihat2-1bhk-1231'))==[f'{i:02d}.webp' for i in range(1,11)]
           assert sorted(os.listdir('photos/zubair306'))==[f'{i:02d}.webp' for i in range(1,12)]
           assert sorted(os.listdir('photos/zubair203'))==[f'{i:02d}.webp' for i in range(1,14)]
@@ -78,7 +82,7 @@ jobs:
           assert 'margin:22px auto -34px' in h and 'padding:178px 18px 64px' in h
           assert 'shareLevel' in h and 'allSettled' in h and 'share-progress-line' in h and '@keyframes share-progress-shimmer' in h and 'share-spinner' not in h and 'share-spin' not in h and 'card-in' in h and 'scroll-behavior:smooth' in h and ('ONE share() call per tap' in h or 'One share() per tap' in h)
           assert 'photos + description together, never alone' in h and 'attempts.push({files:' not in h and 'attempts.push({text})' not in h and 'attempts.push({title:' not in h
-          print('verified Fatima all rented removed incl 403, Muharrami M08 back now, Arabia302 absent, Ameera303 once, 13 units 10 now incl Elyasi208 now + 3 upcoming')
+          print('verified 15 units: 10 now incl Elyasi208 + 5 upcoming incl Elyasi101 2BHK and Elyasi M1 1BHK from 2027-01-02, Fatima/Arabia302 absent')
           PY
 
       - name: Commit and push
@@ -91,5 +95,5 @@ jobs:
             echo "No changes to commit"
             exit 0
           fi
-          git commit -m "Apply update 2027-01-01: Elyasi 208 available now, 13 units"
+          git commit -m "Apply update 2027-01-01: Elyasi 101 and M1 upcoming 2027-01-02, 15 units"
           git push
