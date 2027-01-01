@@ -234,6 +234,42 @@
    "deposit": 500,
    "date": "2027-01-04",
    "avail": "later"
+  },
+  {
+   "areaAr": "المويهات 2",
+   "areaEn": "Al Mowaihat 2",
+   "balcony": true,
+   "bath": 2,
+   "family": true,
+   "illus": false,
+   "lmAr": "مقابل مدرسة أكاديمية عجمان",
+   "lmEn": "opposite Ajman Academy School",
+   "n": 20,
+   "permit": "AJRE 2615",
+   "photos": "mowaihat2-2bhk-elyasi101-0101",
+   "type": "2bhk",
+   "price": 5000,
+   "deposit": 500,
+   "date": "2027-01-02",
+   "avail": "later"
+  },
+  {
+   "areaAr": "المويهات 2",
+   "areaEn": "Al Mowaihat 2",
+   "balcony": true,
+   "bath": 2,
+   "family": true,
+   "illus": false,
+   "lmAr": "مقابل مدرسة أكاديمية عجمان",
+   "lmEn": "opposite Ajman Academy School",
+   "n": 10,
+   "permit": "AJRE 2615",
+   "photos": "mowaihat2-1bhk-elyasi-m1-0101",
+   "type": "1bhk",
+   "price": 3700,
+   "deposit": 500,
+   "date": "2027-01-02",
+   "avail": "later"
   }
  ]
 }
