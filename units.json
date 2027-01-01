@@ -214,8 +214,8 @@
    "type": "1bhk",
    "price": 4000,
    "deposit": 500,
-   "date": "2027-01-01",
-   "avail": "later"
+   "date": null,
+   "avail": "now"
   },
   {
    "areaAr": "الراشدية 3",
