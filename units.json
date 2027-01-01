@@ -324,6 +324,24 @@
    "deposit": 800,
    "date": "2027-01-01",
    "avail": "later"
+  },
+  {
+   "areaAr": "الراشدية 2",
+   "areaEn": "Al Rashidiya 2",
+   "balcony": true,
+   "bath": 2,
+   "family": true,
+   "illus": false,
+   "lmAr": "خلف حديقة السيدات",
+   "lmEn": "behind Ladies Park",
+   "n": 17,
+   "permit": "AJRE 2550",
+   "photos": "rashidiya2-2bhk-judy4-101-0101",
+   "type": "2bhk",
+   "price": 4800,
+   "deposit": 500,
+   "date": "2027-01-03",
+   "avail": "later"
   }
  ]
 }
