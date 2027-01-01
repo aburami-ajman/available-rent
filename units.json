@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01",
+ "updated": "2027-01-02",
  "units": [
   {
    "areaAr": "الكورنيش",
@@ -232,8 +232,8 @@
    "type": "2bhk",
    "price": 5000,
    "deposit": 500,
-   "date": "2027-01-02",
-   "avail": "later"
+   "date": null,
+   "avail": "now"
   },
   {
    "areaAr": "المويهات 2",
@@ -250,8 +250,8 @@
    "type": "1bhk",
    "price": 3700,
    "deposit": 500,
-   "date": "2027-01-02",
-   "avail": "later"
+   "date": null,
+   "avail": "now"
   },
   {
    "areaAr": "العالية",
