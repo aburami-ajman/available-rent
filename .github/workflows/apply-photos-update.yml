@@ -30,17 +30,17 @@ jobs:
           import json, os, hashlib
           d=json.load(open('units.json')); units=d['units']
           assert d['updated']=='2027-01-01', d['updated']
-          assert len(units)==15, len(units)
+          assert len(units)==18, len(units)
           slugs={u['photos'] for u in units}
           assert 'arabia302' not in slugs and 'alia-1bhk-403' not in slugs and 'corniche-1bhk-m08-1231' in slugs
-          assert not any(s.startswith('alia-') for s in slugs), slugs
+          assert {s for s in slugs if s.startswith('alia-')}=={'alia-1bhk-505','alia-1bhk-506'}, slugs
           assert not os.path.isdir('photos/alia-1bhk-403')
           assert not os.path.isdir('photos/arabia302')
           for gone in ['alia-1bhk-106','alia-1bhk-305','alia-1bhk-405','alia-1bhk-406','alia-penthouse-1231','mir204','rawda2-1bhk-1226']:
               assert gone not in slugs, gone
           assert 'rashidiya3-1bhk-ameera303-1231' in slugs
           assert sum(u['avail']=='now' for u in units)==10
-          assert sum(u['avail']!='now' for u in units)==5
+          assert sum(u['avail']!='now' for u in units)==8
           assert not any(u['type']=='3bhk' for u in units)
           for u in units:
               folder=os.path.join('photos',u['photos'])
@@ -61,6 +61,13 @@ jobs:
           assert [(u['price'],u['deposit'],u['avail'],u['date'],u['n']) for u in units if u['photos']=='mowaihat2-1bhk-1231']==[(4000,500,'now',None,10)]
           assert [(u['price'],u['deposit'],u['avail'],u['date'],u['n'],u['type'],u['areaEn']) for u in units if u['photos']=='mowaihat2-2bhk-elyasi101-0101']==[(5000,500,'later','2027-01-02',20,'2bhk','Al Mowaihat 2')]
           assert [(u['price'],u['deposit'],u['avail'],u['date'],u['n'],u['type'],u['areaEn']) for u in units if u['photos']=='mowaihat2-1bhk-elyasi-m1-0101']==[(3700,500,'later','2027-01-02',10,'1bhk','Al Mowaihat 2')]
+          assert [(u['price'],u['deposit'],u['avail'],u['date'],u['type']) for u in units if u['photos']=='nuaimiya2-2bhk-1230b']==[(4800,700,'later','2027-01-02','2bhk')]  # Salti 203 stays upcoming
+          assert [(u['price'],u['deposit'],u['avail'],u['date'],u['n'],u['type'],u['bath']) for u in units if u['photos']=='nuaimiya2-2bhk-salti103-0101']==[(4800,800,'later','2027-01-01',16,'2bhk',2)]  # Salti 103 separate unit, today, deposit 800
+          assert sorted(os.listdir('photos/nuaimiya2-2bhk-salti103-0101'))==[f'{i:02d}.webp' for i in range(1,17)]
+          assert [(u['price'],u['deposit'],u['avail'],u['date'],u['n'],u['type'],u['areaEn'],u['permit'],u['bath'],u['balcony']) for u in units if u['photos']=='alia-1bhk-505']==[(4200,700,'later','2027-01-03',0,'1bhk','Al Alia','AJRE 2553',2,True)]
+          assert [(u['price'],u['deposit'],u['avail'],u['date'],u['n'],u['type'],u['areaEn'],u['permit'],u['bath'],u['balcony']) for u in units if u['photos']=='alia-1bhk-506']==[(4200,700,'later','2027-01-05',11,'1bhk','Al Alia','AJRE 2553',2,True)]
+          assert sorted(os.listdir('photos/alia-1bhk-506'))==[f'{i:02d}.webp' for i in range(1,12)]
+          assert 'mowaihat2-2bhk-elyasi101-0101' in slugs and 'mowaihat2-1bhk-elyasi-m1-0101' in slugs
           assert sorted(os.listdir('photos/mowaihat2-2bhk-elyasi101-0101'))==[f'{i:02d}.webp' for i in range(1,21)]
           assert sorted(os.listdir('photos/mowaihat2-1bhk-elyasi-m1-0101'))==[f'{i:02d}.webp' for i in range(1,11)]
           assert sorted(os.listdir('photos/mowaihat2-1bhk-1231'))==[f'{i:02d}.webp' for i in range(1,11)]
@@ -82,7 +89,7 @@ jobs:
           assert 'margin:22px auto -34px' in h and 'padding:178px 18px 64px' in h
           assert 'shareLevel' in h and 'allSettled' in h and 'share-progress-line' in h and '@keyframes share-progress-shimmer' in h and 'share-spinner' not in h and 'share-spin' not in h and 'card-in' in h and 'scroll-behavior:smooth' in h and ('ONE share() call per tap' in h or 'One share() per tap' in h)
           assert 'photos + description together, never alone' in h and 'attempts.push({files:' not in h and 'attempts.push({text})' not in h and 'attempts.push({title:' not in h
-          print('verified 15 units: 10 now incl Elyasi208 + 5 upcoming incl Elyasi101 2BHK and Elyasi M1 1BHK from 2027-01-02, Fatima/Arabia302 absent')
+          print('verified 18 units: 10 now + Salti103 today 2027-01-01 deposit800 + 7 upcoming incl Salti203 2027-01-02, Fatima505 n=0, Fatima506 11 photos')
           PY
 
       - name: Commit and push
@@ -95,5 +102,5 @@ jobs:
             echo "No changes to commit"
             exit 0
           fi
-          git commit -m "Apply update 2027-01-01: Elyasi 101 and M1 upcoming 2027-01-02, 15 units"
+          git commit -m "Apply update 2027-01-01: Fatima 505/506 upcoming, Salti 103 today, 18 units"
           git push
