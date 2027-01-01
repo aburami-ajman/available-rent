@@ -30,7 +30,7 @@ jobs:
           import json, os, hashlib
           d=json.load(open('units.json')); units=d['units']
           assert d['updated']=='2027-01-01', d['updated']
-          assert len(units)==18, len(units)
+          assert len(units)==19, len(units)
           slugs={u['photos'] for u in units}
           assert 'arabia302' not in slugs and 'alia-1bhk-403' not in slugs and 'corniche-1bhk-m08-1231' in slugs
           assert {s for s in slugs if s.startswith('alia-')}=={'alia-1bhk-505','alia-1bhk-506'}, slugs
@@ -40,7 +40,7 @@ jobs:
               assert gone not in slugs, gone
           assert 'rashidiya3-1bhk-ameera303-1231' in slugs
           assert sum(u['avail']=='now' for u in units)==10
-          assert sum(u['avail']!='now' for u in units)==8
+          assert sum(u['avail']!='now' for u in units)==9
           assert not any(u['type']=='3bhk' for u in units)
           for u in units:
               folder=os.path.join('photos',u['photos'])
@@ -89,7 +89,9 @@ jobs:
           assert 'margin:22px auto -34px' in h and 'padding:178px 18px 64px' in h
           assert 'shareLevel' in h and 'allSettled' in h and 'share-progress-line' in h and '@keyframes share-progress-shimmer' in h and 'share-spinner' not in h and 'share-spin' not in h and 'card-in' in h and 'scroll-behavior:smooth' in h and ('ONE share() call per tap' in h or 'One share() per tap' in h)
           assert 'photos + description together, never alone' in h and 'attempts.push({files:' not in h and 'attempts.push({text})' not in h and 'attempts.push({title:' not in h
-          print('verified 18 units: 10 now + Salti103 today 2027-01-01 deposit800 + 7 upcoming incl Salti203 2027-01-02, Fatima505 n=0, Fatima506 11 photos')
+          assert [(u['price'],u['deposit'],u['avail'],u['date'],u['n'],u['type'],u['areaEn'],u['permit'],u['bath'],u['balcony']) for u in units if u['photos']=='rashidiya2-2bhk-judy4-101-0101']==[(4800,500,'later','2027-01-03',17,'2bhk','Al Rashidiya 2','AJRE 2550',2,True)]
+          assert sorted(os.listdir('photos/rashidiya2-2bhk-judy4-101-0101'))==[f'{i:02d}.webp' for i in range(1,18)]
+          print('verified 19 units: 10 now + Salti103 today 2027-01-01 deposit800 + 7 upcoming incl Salti203 2027-01-02, Fatima505 n=0, Fatima506 11 photos')
           PY
 
       - name: Commit and push
@@ -102,5 +104,5 @@ jobs:
             echo "No changes to commit"
             exit 0
           fi
-          git commit -m "Apply update 2027-01-01: Fatima 505/506 upcoming, Salti 103 today, 18 units"
+          git commit -m "Apply update 2027-01-01: Judy 4 101 upcoming 2027-01-03, 19 units"
           git push
