@@ -39,8 +39,8 @@ jobs:
           for gone in ['alia-1bhk-106','alia-1bhk-305','alia-1bhk-405','alia-1bhk-406','alia-penthouse-1231','mir204','rawda2-1bhk-1226']:
               assert gone not in slugs, gone
           assert 'rashidiya3-1bhk-ameera303-1231' in slugs
-          assert sum(u['avail']=='now' for u in units)==9
-          assert sum(u['avail']!='now' for u in units)==4
+          assert sum(u['avail']=='now' for u in units)==10
+          assert sum(u['avail']!='now' for u in units)==3
           assert not any(u['type']=='3bhk' for u in units)
           for u in units:
               folder=os.path.join('photos',u['photos'])
@@ -58,7 +58,7 @@ jobs:
           assert [(u['price'],u['deposit'],u['avail'],u['n'],u['areaEn']) for u in units if u['photos']=='corniche-1bhk-m08-1231']==[(4200,700,'now',11,'Corniche')]
           assert sorted(os.listdir('photos/corniche-1bhk-m08-1231'))==[f'{i:02d}.webp' for i in range(1,12)]
           assert [(u['price'],u['deposit'],u['avail'],u['date'],u['n']) for u in units if u['photos']=='rashidiya3-1bhk-ameera303-1231']==[(4000,500,'later','2027-01-04',13)]
-          assert [(u['price'],u['deposit'],u['avail'],u['date'],u['n']) for u in units if u['photos']=='mowaihat2-1bhk-1231']==[(4000,500,'later','2027-01-01',10)]
+          assert [(u['price'],u['deposit'],u['avail'],u['date'],u['n']) for u in units if u['photos']=='mowaihat2-1bhk-1231']==[(4000,500,'now',None,10)]
           assert sorted(os.listdir('photos/mowaihat2-1bhk-1231'))==[f'{i:02d}.webp' for i in range(1,11)]
           assert sorted(os.listdir('photos/zubair306'))==[f'{i:02d}.webp' for i in range(1,12)]
           assert sorted(os.listdir('photos/zubair203'))==[f'{i:02d}.webp' for i in range(1,14)]
@@ -78,7 +78,7 @@ jobs:
           assert 'margin:22px auto -34px' in h and 'padding:178px 18px 64px' in h
           assert 'shareLevel' in h and 'allSettled' in h and 'share-progress-line' in h and '@keyframes share-progress-shimmer' in h and 'share-spinner' not in h and 'share-spin' not in h and 'card-in' in h and 'scroll-behavior:smooth' in h and ('ONE share() call per tap' in h or 'One share() per tap' in h)
           assert 'photos + description together, never alone' in h and 'attempts.push({files:' not in h and 'attempts.push({text})' not in h and 'attempts.push({title:' not in h
-          print('verified Fatima all rented removed incl 403, Muharrami M08 back now, Arabia302 absent, Ameera303 once, 13 units 9 now + Elyasi today + 3 upcoming')
+          print('verified Fatima all rented removed incl 403, Muharrami M08 back now, Arabia302 absent, Ameera303 once, 13 units 10 now incl Elyasi208 now + 3 upcoming')
           PY
 
       - name: Commit and push
@@ -91,5 +91,5 @@ jobs:
             echo "No changes to commit"
             exit 0
           fi
-          git commit -m "Apply update 2027-01-01: Fatima all rented removed, Muharrami M08 back available, 13 units"
+          git commit -m "Apply update 2027-01-01: Elyasi 208 available now, 13 units"
           git push
