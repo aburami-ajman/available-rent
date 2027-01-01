@@ -23,23 +23,24 @@ jobs:
         run: |
           set -euo pipefail
           test -f photos-update.zip
-          rm -rf photos/arabia302 photos/alia-1bhk-403 photos/alia-1bhk-106 photos/alia-1bhk-305 photos/alia-1bhk-405 photos/alia-1bhk-406 photos/alia-penthouse-1231
           unzip -o photos-update.zip
           rm -f photos-update.zip
+          rm -rf photos/corniche-1bhk-m08-1231
           python3 - <<'PY'
           import json, os, hashlib
           d=json.load(open('units.json')); units=d['units']
           assert d['updated']=='2027-01-01', d['updated']
-          assert len(units)==19, len(units)
+          assert len(units)==18, len(units)
           slugs={u['photos'] for u in units}
-          assert 'arabia302' not in slugs and 'alia-1bhk-403' not in slugs and 'corniche-1bhk-m08-1231' in slugs
+          assert 'arabia302' not in slugs and 'alia-1bhk-403' not in slugs and 'corniche-1bhk-m08-1231' not in slugs
           assert {s for s in slugs if s.startswith('alia-')}=={'alia-1bhk-505','alia-1bhk-506'}, slugs
           assert not os.path.isdir('photos/alia-1bhk-403')
           assert not os.path.isdir('photos/arabia302')
+          assert not os.path.isdir('photos/corniche-1bhk-m08-1231')
           for gone in ['alia-1bhk-106','alia-1bhk-305','alia-1bhk-405','alia-1bhk-406','alia-penthouse-1231','mir204','rawda2-1bhk-1226']:
               assert gone not in slugs, gone
           assert 'rashidiya3-1bhk-ameera303-1231' in slugs
-          assert sum(u['avail']=='now' for u in units)==10
+          assert sum(u['avail']=='now' for u in units)==9
           assert sum(u['avail']!='now' for u in units)==9
           assert not any(u['type']=='3bhk' for u in units)
           for u in units:
@@ -55,8 +56,6 @@ jobs:
           assert 'U.push(penthouse)' not in h
           assert 'openingBanner' not in h and 'بناية فاطمة' not in h and 'Fatima Building' not in h
           assert 'Happy New Year 2027' in h and '2027-01-08T00:00:00+04:00' in h and 'newYearBanner' in h and 'ny-fireworks' in h and 'nyFireworks' in h and 'ny-logo' in h and 'mask-image:linear-gradient(to bottom' in h and 'transparent 100%' in h and 'ABU RAMI REAL ESTATE' in h and 'body.ny-active' in h and 'img.logo{display:none}' in h
-          assert [(u['price'],u['deposit'],u['avail'],u['n'],u['areaEn']) for u in units if u['photos']=='corniche-1bhk-m08-1231']==[(4200,700,'now',11,'Corniche')]
-          assert sorted(os.listdir('photos/corniche-1bhk-m08-1231'))==[f'{i:02d}.webp' for i in range(1,12)]
           assert [(u['price'],u['deposit'],u['avail'],u['date'],u['n']) for u in units if u['photos']=='rashidiya3-1bhk-ameera303-1231']==[(4000,500,'later','2027-01-04',13)]
           assert [(u['price'],u['deposit'],u['avail'],u['date'],u['n']) for u in units if u['photos']=='mowaihat2-1bhk-1231']==[(4000,500,'now',None,10)]
           assert [(u['price'],u['deposit'],u['avail'],u['date'],u['n'],u['type'],u['areaEn']) for u in units if u['photos']=='mowaihat2-2bhk-elyasi101-0101']==[(5000,500,'later','2027-01-02',20,'2bhk','Al Mowaihat 2')]
@@ -91,7 +90,7 @@ jobs:
           assert 'photos + description together, never alone' in h and 'attempts.push({files:' not in h and 'attempts.push({text})' not in h and 'attempts.push({title:' not in h
           assert [(u['price'],u['deposit'],u['avail'],u['date'],u['n'],u['type'],u['areaEn'],u['permit'],u['bath'],u['balcony']) for u in units if u['photos']=='rashidiya2-2bhk-judy4-101-0101']==[(4800,500,'later','2027-01-03',17,'2bhk','Al Rashidiya 2','AJRE 2550',2,True)]
           assert sorted(os.listdir('photos/rashidiya2-2bhk-judy4-101-0101'))==[f'{i:02d}.webp' for i in range(1,18)]
-          print('verified 19 units: 10 now + Salti103 today 2027-01-01 deposit800 + 7 upcoming incl Salti203 2027-01-02, Fatima505 n=0, Fatima506 11 photos')
+          print('verified 18 units: 9 now + Salti103 today 2027-01-01 deposit800 + 7 upcoming incl Salti203 2027-01-02, Fatima505 n=0, Fatima506 11 photos')
           PY
 
       - name: Commit and push
@@ -104,5 +103,5 @@ jobs:
             echo "No changes to commit"
             exit 0
           fi
-          git commit -m "Apply update 2027-01-01: Judy 4 101 upcoming 2027-01-03, 19 units"
+          git commit -m "Apply update 2027-01-01: Muharrami M08 booked removed, 18 units"
           git push
