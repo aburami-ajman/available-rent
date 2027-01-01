@@ -29,7 +29,7 @@ jobs:
           python3 - <<'PY'
           import json, os, hashlib
           d=json.load(open('units.json')); units=d['units']
-          assert d['updated']=='2027-01-01', d['updated']
+          assert d['updated']=='2027-01-02', d['updated']
           assert len(units)==18, len(units)
           slugs={u['photos'] for u in units}
           assert 'arabia302' not in slugs and 'alia-1bhk-403' not in slugs and 'corniche-1bhk-m08-1231' not in slugs
@@ -40,8 +40,8 @@ jobs:
           for gone in ['alia-1bhk-106','alia-1bhk-305','alia-1bhk-405','alia-1bhk-406','alia-penthouse-1231','mir204','rawda2-1bhk-1226']:
               assert gone not in slugs, gone
           assert 'rashidiya3-1bhk-ameera303-1231' in slugs
-          assert sum(u['avail']=='now' for u in units)==9
-          assert sum(u['avail']!='now' for u in units)==9
+          assert sum(u['avail']=='now' for u in units)==11
+          assert sum(u['avail']!='now' for u in units)==7
           assert not any(u['type']=='3bhk' for u in units)
           for u in units:
               folder=os.path.join('photos',u['photos'])
@@ -58,8 +58,8 @@ jobs:
           assert 'Happy New Year 2027' in h and '2027-01-08T00:00:00+04:00' in h and 'newYearBanner' in h and 'ny-fireworks' in h and 'nyFireworks' in h and 'ny-logo' in h and 'mask-image:linear-gradient(to bottom' in h and 'transparent 100%' in h and 'ABU RAMI REAL ESTATE' in h and 'body.ny-active' in h and 'img.logo{display:none}' in h
           assert [(u['price'],u['deposit'],u['avail'],u['date'],u['n']) for u in units if u['photos']=='rashidiya3-1bhk-ameera303-1231']==[(4000,500,'later','2027-01-04',13)]
           assert [(u['price'],u['deposit'],u['avail'],u['date'],u['n']) for u in units if u['photos']=='mowaihat2-1bhk-1231']==[(4000,500,'now',None,10)]
-          assert [(u['price'],u['deposit'],u['avail'],u['date'],u['n'],u['type'],u['areaEn']) for u in units if u['photos']=='mowaihat2-2bhk-elyasi101-0101']==[(5000,500,'later','2027-01-02',20,'2bhk','Al Mowaihat 2')]
-          assert [(u['price'],u['deposit'],u['avail'],u['date'],u['n'],u['type'],u['areaEn']) for u in units if u['photos']=='mowaihat2-1bhk-elyasi-m1-0101']==[(3700,500,'later','2027-01-02',10,'1bhk','Al Mowaihat 2')]
+          assert [(u['price'],u['deposit'],u['avail'],u['date'],u['n'],u['type'],u['areaEn']) for u in units if u['photos']=='mowaihat2-2bhk-elyasi101-0101']==[(5000,500,'now',None,20,'2bhk','Al Mowaihat 2')]
+          assert [(u['price'],u['deposit'],u['avail'],u['date'],u['n'],u['type'],u['areaEn']) for u in units if u['photos']=='mowaihat2-1bhk-elyasi-m1-0101']==[(3700,500,'now',None,10,'1bhk','Al Mowaihat 2')]
           assert [(u['price'],u['deposit'],u['avail'],u['date'],u['type']) for u in units if u['photos']=='nuaimiya2-2bhk-1230b']==[(4800,700,'later','2027-01-02','2bhk')]  # Salti 203 stays upcoming
           assert [(u['price'],u['deposit'],u['avail'],u['date'],u['n'],u['type'],u['bath']) for u in units if u['photos']=='nuaimiya2-2bhk-salti103-0101']==[(4800,800,'later','2027-01-01',16,'2bhk',2)]  # Salti 103 separate unit, today, deposit 800
           assert sorted(os.listdir('photos/nuaimiya2-2bhk-salti103-0101'))==[f'{i:02d}.webp' for i in range(1,17)]
@@ -90,7 +90,7 @@ jobs:
           assert 'photos + description together, never alone' in h and 'attempts.push({files:' not in h and 'attempts.push({text})' not in h and 'attempts.push({title:' not in h
           assert [(u['price'],u['deposit'],u['avail'],u['date'],u['n'],u['type'],u['areaEn'],u['permit'],u['bath'],u['balcony']) for u in units if u['photos']=='rashidiya2-2bhk-judy4-101-0101']==[(4800,500,'later','2027-01-03',17,'2bhk','Al Rashidiya 2','AJRE 2550',2,True)]
           assert sorted(os.listdir('photos/rashidiya2-2bhk-judy4-101-0101'))==[f'{i:02d}.webp' for i in range(1,18)]
-          print('verified 18 units: 9 now + Salti103 today 2027-01-01 deposit800 + 7 upcoming incl Salti203 2027-01-02, Fatima505 n=0, Fatima506 11 photos')
+          print('verified 18 units: 11 now incl Elyasi101+M1 now + Salti103 2027-01-01 + Salti203 today 2027-01-02 + 5 upcoming, Fatima505 n=0, Fatima506 11 photos')
           PY
 
       - name: Commit and push
@@ -103,5 +103,5 @@ jobs:
             echo "No changes to commit"
             exit 0
           fi
-          git commit -m "Apply update 2027-01-01: Muharrami M08 booked removed, 18 units"
+          git commit -m "Apply update 2027-01-02: Elyasi 101 and M1 available now, 18 units"
           git push
