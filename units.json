@@ -450,6 +450,24 @@
    "deposit": 500,
    "date": null,
    "avail": "now"
+  },
+  {
+   "areaAr": "الكورنيش",
+   "areaEn": "Corniche",
+   "balcony": true,
+   "bath": 2,
+   "family": true,
+   "illus": false,
+   "lmAr": "ثاني صف عن الكورنيش",
+   "lmEn": "second row from the Corniche",
+   "n": 14,
+   "permit": "AJRE 2546",
+   "photos": "corniche-1bhk-york102-0102",
+   "type": "1bhk",
+   "price": 4300,
+   "deposit": 700,
+   "date": "2027-01-04",
+   "avail": "later"
   }
  ]
 }
