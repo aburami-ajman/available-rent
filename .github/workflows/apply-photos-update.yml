@@ -32,7 +32,7 @@ jobs:
           import json, os, hashlib
           d=json.load(open('units.json')); units=d['units']
           assert d['updated']=='2027-01-02', d['updated']
-          assert len(units)==25, len(units)
+          assert len(units)==26, len(units)
           slugs={u['photos'] for u in units}
           assert 'arabia302' not in slugs and 'alia-1bhk-403' not in slugs and 'corniche-1bhk-m08-1231' not in slugs
           assert {s for s in slugs if s.startswith('alia-')}=={'alia-1bhk-505','alia-1bhk-506'}, slugs
@@ -43,7 +43,7 @@ jobs:
               assert gone not in slugs, gone
           assert 'rashidiya3-1bhk-ameera303-1231' in slugs
           assert sum(u['avail']=='now' for u in units)==14
-          assert sum(u['avail']!='now' for u in units)==11
+          assert sum(u['avail']!='now' for u in units)==12
           assert not any(u['type']=='3bhk' for u in units)
           for u in units:
               folder=os.path.join('photos',u['photos'])
@@ -97,7 +97,7 @@ jobs:
           assert [(u['price'],u['deposit'],u['avail'],u['date'],u['n'],u['type'],u['areaEn'],u['permit'],u['bath'],u['balcony']) for u in units if u['photos']=='rashidiya2-1bhk-judy4-202-0102']==[(4000,500,'later','2027-01-06',12,'1bhk','Al Rashidiya 2','AJRE 2550',1,True)]
           assert sorted(os.listdir('photos/rashidiya2-1bhk-judy4-404-0102'))==[f'{i:02d}.webp' for i in range(1,12)]
           assert sorted(os.listdir('photos/rashidiya2-1bhk-judy4-202-0102'))==[f'{i:02d}.webp' for i in range(1,13)]
-          assert len({u['photos'] for u in units})==25
+          assert len({u['photos'] for u in units})==26
           assert 'rawda1-studio-amjad105-0102' not in slugs  # Amjad studio 105 rented 02/01/2027 per Ghazal
           assert not os.path.isdir('photos/rawda1-studio-amjad105-0102')
           assert [(u['price'],u['deposit'],u['avail'],u['date'],u['n'],u['type'],u['areaEn'],u['permit']) for u in units if u['photos']=='sinaeya-1bhk-1230']==[(3700,500,'later','2027-01-03',8,'1bhk','Al Sinaeya','AJRE 2549')]  # Misbah 604, January confirmed by Ghazal
@@ -116,7 +116,10 @@ jobs:
           assert [(u['price'],u['deposit'],u['avail'],u['date'],u['n'],u['type'],u['areaEn'],u['permit'],u['bath'],u['balcony']) for u in units if u['photos']=='mowaihat2-1bhk-baniyas-g01-0102']==[(3800,500,'now',None,13,'1bhk','Al Mowaihat 2','AJRE 2615',1,False)]  # Baniyas G01 ready now per Ghazal 02/01/2027, 13 own photos, landmark unconfirmed
           assert sorted(os.listdir('photos/mowaihat2-1bhk-baniyas-g01-0102'))==[f'{i:02d}.webp' for i in range(1,14)]
           assert cover_sha('mowaihat2-1bhk-baniyas-g01-0102')=='645d43d1a01890fa71ec6f33faf39e203ace4fecd4055c3c7389170c1f52223b'  # wide living-room TV cover
-          print('verified 25 units: Baniyas G01 now 3800/500 n=13;  Sireen606/505 later 04/01/2027 5800/800 n=0; Fatima505 now 4200/700 n=11; Salti103 deposit700 rent4800; Muharrami101/301 now; Jerf304 present; Amjad105 absent')
+          assert [(u['price'],u['deposit'],u['avail'],u['date'],u['n'],u['type'],u['areaEn'],u['permit'],u['bath'],u['balcony']) for u in units if u['photos']=='corniche-1bhk-york102-0102']==[(4300,700,'later','2027-01-04',14,'1bhk','Corniche','AJRE 2546',2,True)]  # York 3 unit 102 available 04/01/2027 per Ghazal 02/01/2027, 14 own photos
+          assert sorted(os.listdir('photos/corniche-1bhk-york102-0102'))==[f'{i:02d}.webp' for i in range(1,15)]
+          assert cover_sha('corniche-1bhk-york102-0102')=='820c531b89cc46156c4c914b8e6675b1f8db75bd90e88471a71ad06477b20ac5'  # wide living-room TV cover
+          print('verified 26 units: York102 later 04/01/2027 4300/700 n=14;  Baniyas G01 now 3800/500 n=13;  Sireen606/505 later 04/01/2027 5800/800 n=0; Fatima505 now 4200/700 n=11; Salti103 deposit700 rent4800; Muharrami101/301 now; Jerf304 present; Amjad105 absent')
           PY
 
       - name: Commit and push
@@ -129,5 +132,5 @@ jobs:
             echo "No changes to commit"
             exit 0
           fi
-          git commit -m "Baniyas G01 available now, 25 units"
+          git commit -m "York 102 later, 26 units; Baniyas G01 available now, 25 units"
           git push
