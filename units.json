@@ -432,6 +432,24 @@
    "deposit": 800,
    "date": "2027-01-04",
    "avail": "later"
+  },
+  {
+   "areaAr": "المويهات 2",
+   "areaEn": "Al Mowaihat 2",
+   "balcony": false,
+   "bath": 1,
+   "family": true,
+   "illus": false,
+   "lmAr": "",
+   "lmEn": "",
+   "n": 13,
+   "permit": "AJRE 2615",
+   "photos": "mowaihat2-1bhk-baniyas-g01-0102",
+   "type": "1bhk",
+   "price": 3800,
+   "deposit": 500,
+   "date": null,
+   "avail": "now"
   }
  ]
 }
