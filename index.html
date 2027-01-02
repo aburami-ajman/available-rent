@@ -100,8 +100,8 @@ const ORDER=['studio','1bhk','2bhk','3bhk'];
 let L=localStorage.getItem('available-rent-lang')||'ar',type=new URLSearchParams(location.search).get('type')||'1bhk',U=[],UPD='';
 if(!T[L])L='ar'; if(!ORDER.includes(type))type='1bhk';
 const $=id=>document.getElementById(id),t=()=>T[L],fmt=n=>(n-1).toLocaleString('en-US');
-function status(u){if(!u.date)return[u.avail==='now'?t().avail:t().today,''];const d=new Date(),today=new Date(d.getFullYear(),d.getMonth(),d.getDate()),x=new Date(u.date+'T00:00:00'),diff=Math.round((x-today)/864e5);
- if(diff<=0)return[t().today,'today'];if(diff===1)return[t().tom,'today'];return[t().from+' '+u.date,'soon']}
+function status(u){if(!u.date)return[u.avail==='now'?t().avail:t().today,''];const d=new Date(),today=new Date(d.getFullYear(),d.getMonth(),d.getDate()),x=new Date(u.date+'T00:00:00'),diff=Math.round((x-today)/864e5),date=u.date.split('-').reverse().join('/'); /* fatima-date-fix */
+ if(diff<=0)return[t().today,'today'];if(diff===1)return[t().tom+' - '+t().from+' '+date,'today'];return[t().from+' '+date,'soon']}
 function area(u){return L==='ar'||L==='ur'?u.areaAr:u.areaEn} function lm(u){return L==='ar'?u.lmAr:u.lmEn}
 function desc(u){const s=status(u)[0];return [t().types[u.type]+(u.first?' - '+t().first:''),t().ajman+' - '+area(u),lm(u),u.bath+' '+t().bath+(u.balcony?' - '+t().balc:''),t().rent+': '+fmt(u.price)+' '+t().month,t().incl,t().dep+': '+u.deposit.toLocaleString('en-US'),t().terms,fifteen(u),s,t().permit+': '+u.permit,u.illus?t().illus:''].filter(Boolean).join('\n')}
 function fifteen(u){return t().d15.replace('{p}',(Math.floor((u.price/2+200)/100)*100).toLocaleString('en-US'))}
