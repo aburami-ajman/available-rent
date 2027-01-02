@@ -396,6 +396,42 @@
    "deposit": 700,
    "date": null,
    "avail": "now"
+  },
+  {
+   "areaAr": "النعيمية",
+   "areaEn": "Al Nuaimiya",
+   "balcony": false,
+   "bath": 3,
+   "family": true,
+   "illus": false,
+   "lmAr": "النعيمية",
+   "lmEn": "Al Nuaimiya",
+   "n": 0,
+   "permit": "AJRE 2661",
+   "photos": "nuaimiya-2bhk-sireen606-0102",
+   "type": "2bhk",
+   "price": 5800,
+   "deposit": 800,
+   "date": "2027-01-04",
+   "avail": "later"
+  },
+  {
+   "areaAr": "النعيمية",
+   "areaEn": "Al Nuaimiya",
+   "balcony": false,
+   "bath": 3,
+   "family": true,
+   "illus": false,
+   "lmAr": "النعيمية",
+   "lmEn": "Al Nuaimiya",
+   "n": 0,
+   "permit": "AJRE 2661",
+   "photos": "nuaimiya-2bhk-sireen505-0102",
+   "type": "2bhk",
+   "price": 5800,
+   "deposit": 800,
+   "date": "2027-01-04",
+   "avail": "later"
   }
  ]
 }
