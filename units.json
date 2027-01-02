@@ -342,6 +342,24 @@
    "deposit": 500,
    "date": "2027-01-06",
    "avail": "later"
+  },
+  {
+   "areaAr": "الروضة 1",
+   "areaEn": "Al Rawda 1",
+   "balcony": false,
+   "bath": 1,
+   "family": true,
+   "illus": true,
+   "lmAr": "خلف قسم شرطة الحميدية - مطبخ منفصل",
+   "lmEn": "behind Al Humaidiya Police Station - separate kitchen",
+   "n": 7,
+   "permit": "AJRE 2545",
+   "photos": "rawda1-studio-amjad105-0102",
+   "type": "studio",
+   "price": 3000,
+   "deposit": 500,
+   "date": "2027-01-03",
+   "avail": "later"
   }
  ]
 }
