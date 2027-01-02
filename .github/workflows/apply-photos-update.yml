@@ -42,8 +42,8 @@ jobs:
           for gone in ['alia-1bhk-106','alia-1bhk-305','alia-1bhk-405','alia-1bhk-406','alia-penthouse-1231','mir204','rawda2-1bhk-1226']:
               assert gone not in slugs, gone
           assert 'rashidiya3-1bhk-ameera303-1231' in slugs
-          assert sum(u['avail']=='now' for u in units)==12
-          assert sum(u['avail']!='now' for u in units)==10
+          assert sum(u['avail']=='now' for u in units)==13
+          assert sum(u['avail']!='now' for u in units)==9
           assert not any(u['type']=='3bhk' for u in units)
           for u in units:
               folder=os.path.join('photos',u['photos'])
@@ -67,7 +67,7 @@ jobs:
           assert [(u['price'],u['deposit'],u['avail'],u['date'],u['type']) for u in units if u['photos']=='nuaimiya2-2bhk-1230b']==[(4800,700,'later','2027-01-02','2bhk')]  # Salti 203 stays upcoming
           assert [(u['price'],u['deposit'],u['avail'],u['date'],u['n'],u['type'],u['bath']) for u in units if u['photos']=='nuaimiya2-2bhk-salti103-0101']==[(4800,700,'later','2027-01-01',16,'2bhk',2)]  # Salti 103 separate unit, today, deposit 700 per Ghazal 02/01/2027
           assert sorted(os.listdir('photos/nuaimiya2-2bhk-salti103-0101'))==[f'{i:02d}.webp' for i in range(1,17)]
-          assert [(u['price'],u['deposit'],u['avail'],u['date'],u['n'],u['type'],u['areaEn'],u['permit'],u['bath'],u['balcony']) for u in units if u['photos']=='alia-1bhk-505']==[(4200,700,'later','2027-01-03',0,'1bhk','Al Alia','AJRE 2553',2,True)]
+          assert [(u['price'],u['deposit'],u['avail'],u['date'],u['n'],u['type'],u['areaEn'],u['permit'],u['bath'],u['balcony']) for u in units if u['photos']=='alia-1bhk-505']==[(4200,700,'now',None,0,'1bhk','Al Alia','AJRE 2553',2,True)]  # Fatima 505 available now 02/01/2027 per Ghazal, still no photos
           assert [(u['price'],u['deposit'],u['avail'],u['date'],u['n'],u['type'],u['areaEn'],u['permit'],u['bath'],u['balcony']) for u in units if u['photos']=='alia-1bhk-506']==[(4200,700,'later','2027-01-05',11,'1bhk','Al Alia','AJRE 2553',2,True)]
           assert sorted(os.listdir('photos/alia-1bhk-506'))==[f'{i:02d}.webp' for i in range(1,12)]
           assert 'mowaihat2-1bhk-elyasi-m1-0101' in slugs and 'mowaihat2-1bhk-1231' in slugs  # Elyasi M1 + 208 stay
@@ -109,7 +109,7 @@ jobs:
           assert sorted(os.listdir('photos/corniche-1bhk-muharrami101-0102'))==[f'{i:02d}.webp' for i in range(1,13)]
           assert [(u['price'],u['deposit'],u['avail'],u['date'],u['n'],u['type'],u['areaEn'],u['permit'],u['bath'],u['balcony']) for u in units if u['photos']=='corniche-1bhk-muharrami301-0102']==[(4200,700,'now',None,9,'1bhk','Corniche','AJRE 2546',1,False)]  # Muharrami 301 available now 02/01/2027 per Ghazal
           assert sorted(os.listdir('photos/corniche-1bhk-muharrami301-0102'))==[f'{i:02d}.webp' for i in range(1,10)]
-          print('verified 22 units: Salti103 deposit700 rent4800; Muharrami101 n=12 + Muharrami301 n=9 now 4200/700; Jerf304 present; Amjad105 absent;  Jerf304 2027-01-06 n=11 permit empty; Amjad105 rented/absent; Misbah604 2027-01-03;  Misbah604 2027-01-03;  10 now + Salti103 2027-01-01 + Salti203 today + 8 upcoming incl Jerf304, Elyasi101 absent, Fatima505 2027-01-03 / 506 2027-01-05')
+          print('verified 22 units: Fatima505 now 4200/700 n=0; Salti103 deposit700 rent4800; Muharrami101/301 now; Jerf304 present; Amjad105 absent')
           PY
 
       - name: Commit and push
@@ -122,5 +122,5 @@ jobs:
             echo "No changes to commit"
             exit 0
           fi
-          git commit -m "Salti 103 deposit 700, 22 units"
+          git commit -m "Fatima 505 available now, 22 units"
           git push
