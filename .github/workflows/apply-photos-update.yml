@@ -30,7 +30,7 @@ jobs:
           import json, os, hashlib
           d=json.load(open('units.json')); units=d['units']
           assert d['updated']=='2027-01-02', d['updated']
-          assert len(units)==18, len(units)
+          assert len(units)==20, len(units)
           slugs={u['photos'] for u in units}
           assert 'arabia302' not in slugs and 'alia-1bhk-403' not in slugs and 'corniche-1bhk-m08-1231' not in slugs
           assert {s for s in slugs if s.startswith('alia-')}=={'alia-1bhk-505','alia-1bhk-506'}, slugs
@@ -41,7 +41,7 @@ jobs:
               assert gone not in slugs, gone
           assert 'rashidiya3-1bhk-ameera303-1231' in slugs
           assert sum(u['avail']=='now' for u in units)==11
-          assert sum(u['avail']!='now' for u in units)==7
+          assert sum(u['avail']!='now' for u in units)==9
           assert not any(u['type']=='3bhk' for u in units)
           for u in units:
               folder=os.path.join('photos',u['photos'])
@@ -90,7 +90,12 @@ jobs:
           assert 'photos + description together, never alone' in h and 'attempts.push({files:' not in h and 'attempts.push({text})' not in h and 'attempts.push({title:' not in h
           assert [(u['price'],u['deposit'],u['avail'],u['date'],u['n'],u['type'],u['areaEn'],u['permit'],u['bath'],u['balcony']) for u in units if u['photos']=='rashidiya2-2bhk-judy4-101-0101']==[(4800,500,'later','2027-01-03',17,'2bhk','Al Rashidiya 2','AJRE 2550',2,True)]
           assert sorted(os.listdir('photos/rashidiya2-2bhk-judy4-101-0101'))==[f'{i:02d}.webp' for i in range(1,18)]
-          print('verified 18 units: 11 now incl Elyasi101+M1 now + Salti103 2027-01-01 + Salti203 today 2027-01-02 + 5 upcoming, Fatima505 n=0, Fatima506 11 photos')
+          assert [(u['price'],u['deposit'],u['avail'],u['date'],u['n'],u['type'],u['areaEn'],u['permit'],u['bath'],u['balcony']) for u in units if u['photos']=='rashidiya2-1bhk-judy4-404-0102']==[(4000,500,'later','2027-01-05',11,'1bhk','Al Rashidiya 2','AJRE 2550',2,True)]
+          assert [(u['price'],u['deposit'],u['avail'],u['date'],u['n'],u['type'],u['areaEn'],u['permit'],u['bath'],u['balcony']) for u in units if u['photos']=='rashidiya2-1bhk-judy4-202-0102']==[(4000,500,'later','2027-01-06',12,'1bhk','Al Rashidiya 2','AJRE 2550',1,True)]
+          assert sorted(os.listdir('photos/rashidiya2-1bhk-judy4-404-0102'))==[f'{i:02d}.webp' for i in range(1,12)]
+          assert sorted(os.listdir('photos/rashidiya2-1bhk-judy4-202-0102'))==[f'{i:02d}.webp' for i in range(1,13)]
+          assert len({u['photos'] for u in units})==20
+          print('verified 20 units: 11 now + Salti103 2027-01-01 + Salti203 today + 7 upcoming incl Judy4 404 2027-01-05 (11 photos) and Judy4 202 2027-01-06 (12 photos)')
           PY
 
       - name: Commit and push
@@ -103,5 +108,5 @@ jobs:
             echo "No changes to commit"
             exit 0
           fi
-          git commit -m "Apply update 2027-01-02: Elyasi 101 and M1 available now, 18 units"
+          git commit -m "Apply update 2027-01-02: add Judy4 404 and 202 upcoming, 20 units"
           git push
