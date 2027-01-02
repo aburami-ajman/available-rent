@@ -324,6 +324,42 @@
    "deposit": 500,
    "date": "2027-01-03",
    "avail": "later"
+  },
+  {
+   "areaAr": "الراشدية 2",
+   "areaEn": "Al Rashidiya 2",
+   "balcony": true,
+   "bath": 2,
+   "family": true,
+   "illus": false,
+   "lmAr": "خلف حديقة السيدات",
+   "lmEn": "behind Ladies Park",
+   "n": 11,
+   "permit": "AJRE 2550",
+   "photos": "rashidiya2-1bhk-judy4-404-0102",
+   "type": "1bhk",
+   "price": 4000,
+   "deposit": 500,
+   "date": "2027-01-05",
+   "avail": "later"
+  },
+  {
+   "areaAr": "الراشدية 2",
+   "areaEn": "Al Rashidiya 2",
+   "balcony": true,
+   "bath": 1,
+   "family": true,
+   "illus": false,
+   "lmAr": "خلف حديقة السيدات",
+   "lmEn": "behind Ladies Park",
+   "n": 12,
+   "permit": "AJRE 2550",
+   "photos": "rashidiya2-1bhk-judy4-202-0102",
+   "type": "1bhk",
+   "price": 4000,
+   "deposit": 500,
+   "date": "2027-01-06",
+   "avail": "later"
   }
  ]
 }
